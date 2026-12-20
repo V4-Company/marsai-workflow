@@ -14,6 +14,8 @@ When the person says "full send", the agent takes the work to a merged pull requ
 
 A one-way door, or a doubt between the two, never merges this way: the agent stops with the pull request ready, as `full-stop` does. `full-stop` never merges, whatever the door.
 
+**A PR cannot weaken its own judge.** Any pull request that touches **CI workflows, guard hooks, skills or agent rules, lint or test configuration, security or auth boundaries, or destructive database migrations** is deterministically treated as a one-way door (high-risk human gate). Because a pull request cannot be trusted to loosen the checks, hooks, or rules that evaluate it, `full-send` never auto-merges it and always stops at `full-stop` for human review and merge.
+
 The three skills are optional extras and only run when the person explicitly invokes them.
 
 ## Context
@@ -28,7 +30,8 @@ Worth revisiting after a few weeks, comparing the doors declared in full-send pu
 
 ## How to apply
 
-- `full-send` carries the merge gate, with the two-way door as its first line.
+- `full-send` carries the merge gate, with the two-way door and the "a PR cannot weaken its own judge" boundary as its first lines.
+- `open-pr` and `open-pr/BODY.md` classify any PR touching CI workflows, guard hooks, skills or agent rules, lint/test configuration, security/auth boundaries, or destructive database migrations as a one-way door.
 - `full-stop` follows the same work and hands the pull request over unmerged.
 - `sol-loop` is the review by a model from another provider, GPT Sol by default.
 - `babysit-pr` treats a "full send" request as the explicit authorisation to rebase and merge.

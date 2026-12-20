@@ -21,7 +21,7 @@ export const ui = {
       notFound: 'Página não encontrada',
     },
     descriptions: {
-      home: 'O fluxo de desenvolvimento que a V4 Company usa com agentes de IA: skills, agentes e gates, da ideia à produção. Primeiro a demo, depois o hardening.',
+      home: 'O fluxo de desenvolvimento que a V4 Company usa com agentes de IA: skills, agentes e gates, da ideia à produção. Primeiro o protótipo, depois a v1.',
       map: 'O mapa interativo do fluxo: duas fases, sete gates, e o caminho de cada tipo de mudança.',
       manifesto: 'Escrever código ficou barato. Decidir o que construir e garantir que ficou bom continua caro. Dez princípios, com exemplo, de como a V4 constrói com IA.',
       skills: 'O que cada skill e cada agente do MarsAI faz, quando usar e o texto que o agente lê.',
@@ -64,7 +64,7 @@ export const ui = {
   map: {
     eyebrow: 'o fluxo de desenvolvimento da V4',
     title: 'Um passo revela o próximo.',
-    lead: 'O caminho completo passa por todas as etapas, e dá para percorrer ele inteiro. Em duas decisões o trabalho pega um atalho: tarefa pequena vai direto para a implementação, e quem só tem dúvida de como construir pula a demo. Os sete gates ficam onde uma pessoa decide.',
+    lead: 'O caminho completo passa por todas as etapas, e dá para percorrer ele inteiro. Em duas decisões o trabalho pega um atalho: tarefa pequena vai direto para a implementação, e quem só tem dúvida de como construir pula o protótipo. Os sete gates ficam onde uma pessoa decide.',
     full: 'Ver mapa inteiro', stepwise: 'Voltar ao passo a passo',
     play: '▶ Percorrer', pause: '❚❚ Pausar', hint: 'Clique em qualquer etapa, ou use ← →',
     stepOf: 'Passo {n} de {total}', offPath: 'Fora deste caminho',
@@ -77,7 +77,7 @@ export const ui = {
       example: ['Um exemplo do começo ao fim', 'A mesma mudança atravessando todas as etapas, com o que cada uma produz.', 'Ver o exemplo →'],
       decide: ['Quem decide o quê', 'Em cada etapa, o que fica com a pessoa e o que o agente faz sozinho.', 'Ver a divisão →'],
       brakes: ['Os freios', 'Cinco conferências, da mais barata à mais cara. Cada uma pega o que a anterior deixou passar.', 'Ver os freios →'],
-      manifesto: ['Por que demo antes de hardening', 'O manifesto explica a tese por trás do fluxo.', 'Ler o manifesto →'],
+      manifesto: ['Por que protótipo antes da v1', 'O manifesto explica a tese por trás do fluxo.', 'Ler o manifesto →'],
     },
     simulation: 'O mapa é uma simulação para aprender o fluxo. Ele não executa trabalho nem acompanha suas PRs.',
   },
@@ -116,7 +116,7 @@ export const ui = {
       stopsLead: 'Da spec em diante o agente roda sozinho. Ele para em três casos, e para aquela fatia, não o trabalho todo.',
       stops: ['Falta uma decisão de desenho que a spec não tomou.', 'Os checks não ficam verdes depois de uma tentativa honesta de corrigir.', 'O trabalho exigiria sair do contrato, do escopo ou do desenho do programa combinados.'],
       neverTitle: 'O que nunca é do agente',
-      never: ['O merge. É sempre de uma pessoa.', 'O veredito sobre a demo.', 'Aprovar o que a [[retro]] propõe.', 'Mudar comportamento, contrato, schema ou evento durante o review.', 'Rebase e fechamento de PR, sem autorização explícita.'],
+      never: ['O merge. É sempre de uma pessoa.', 'O veredito sobre o protótipo.', 'Aprovar o que a [[retro]] propõe.', 'Mudar comportamento, contrato, schema ou evento durante o review.', 'Rebase e fechamento de PR, sem autorização explícita.'],
     },
     brakes: {
       eyebrow: 'do mais barato ao mais caro', title: 'Os freios',
@@ -139,7 +139,7 @@ export const ui = {
     danger: {
       twoWay: 'Porta de mão dupla', twoWayText: 'Reverter o merge volta ao estado anterior, sem perda. É o caso da maioria das PRs.',
       oneWay: 'Porta de mão única', oneWayText: 'Reverter o código não desfaz o efeito.',
-      oneWayItems: ['Migration que apaga ou transforma dado', 'E-mail ou cobrança disparados', 'Evento que outro serviço já consumiu', 'Contrato de que um cliente passa a depender'],
+      oneWayItems: ['Migration que apaga ou transforma dado', 'E-mail ou cobrança disparados', 'Evento que outro serviço já consumiu', 'Contrato de que um cliente passa a depender', 'Mudança em CI, hooks, skills ou regras de lint/teste (um PR não pode afrouxar o próprio juiz)'],
       radius: 'Raio de impacto: o que mais pode quebrar se der errado', scale: ['local', 'serviço', 'entre serviços', 'cliente'],
     },
   },

@@ -791,7 +791,7 @@
 
   function pageExample() {
     const G = U.guides.example;
-    const stages = ['marsai-mode', 'grill-with-docs', 'demo', 'to-spec', 'to-tickets', 'implement-spec', 'branch-review', 'open-pr', 'babysit-pr', 'retro'];
+    const stages = ['marsai-mode', 'grill-with-docs', 'prototype', 'to-spec', 'to-tickets', 'implement-spec', 'branch-review', 'open-pr', 'babysit-pr', 'retro'];
     const items = stages.filter((slug) => D.skills[slug] && D.skills[slug].example).map((slug) => {
       const s = D.skills[slug];
       return `<div class="tl-item"><span class="tl-num">${tile(slug, true)}</span><h3><a href="${skillUrl(slug)}">${esc(shown(s))}</a></h3>

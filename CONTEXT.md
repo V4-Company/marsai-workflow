@@ -112,21 +112,15 @@ _Evite_: golden rule, regra de ouro
 An issue kept by Wayfinder when the Grill grows beyond one session. It records the destination, the index of decisions and the uncertainties; its child issues resolve questions before the Spec is cut into Vertical slices.
 _pt-BR_: Issue mantida pelo Wayfinder quando o Grill cresce além de uma sessão. Registra o destino, o índice de decisões e as incertezas; suas filhas resolvem perguntas, antes de a Spec ser cortada em Fatias verticais.
 
-**Demo** (pt-BR: **Demo**):
-A first version of a feature used by a real user before full Hardening. In order of preference it runs in production behind a feature flag for selected users, with explicit approval, protected data and rollback; in development, with the user using it; or outside the codebase, as a last resort. General release follows Hardening.
-_pt-BR_: Primeira versão de uma feature usada por um usuário real antes do Hardening completo. Por ordem de preferência, roda em produção atrás de feature flag para usuários selecionados, com aprovação explícita, dados protegidos e rollback; em dev, com o usuário usando; ou fora da codebase, como último recurso. A liberação geral vem depois do Hardening.
-_Avoid_: MVP, beta
-_Evite_: MVP, beta
-
 **Prototype** (pt-BR: **Protótipo**):
-Throwaway code that answers one design question that conversation cannot settle. Smaller than a Demo: a rule, a screen or an exchange of events.
-_pt-BR_: Código descartável que responde uma pergunta de desenho que conversa não resolve. Menor que uma Demo: uma regra, uma tela ou uma troca de eventos.
-_Avoid_: POC, spike
-_Evite_: POC, spike
+Disposable code outside production used in Phase 1 to validate before building. It takes two shapes: a quick throwaway spike during a Grill (a rule, a screen, or an exchange of events) or the ultra-realistic interactive prototype that closes Phase 1 (gate G3), with clickable flows and realistic mock data so a real user validates value, UX, and business rules. When the core risk is real production data, latency, or AI/algorithm behavior, a narrow behind-a-flag experiment with real data is used instead (with explicit approval, restricted audience, protected data, and rollback). General release always waits for Hardening.
+_pt-BR_: Código descartável fora de produção usado na Fase 1 para validar antes de construir. Tem duas formas: um spike rápido durante o Grill (uma regra, uma tela ou uma troca de eventos) ou o protótipo interativo ultrarrealista que fecha a Fase 1 (gate G3), com fluxos clicáveis e dados fictícios realistas para um usuário real validar valor, UX e regras de negócio. Quando o risco central é dado real de produção, latência ou comportamento de IA/algoritmo, usa-se como exceção um experimento estreito atrás de feature flag com dados reais (com aprovação explícita, público restrito, dados protegidos e rollback). A liberação geral sempre espera o Hardening.
+_Avoid_: MVP, beta, POC, demo
+_Evite_: MVP, beta, POC, demo
 
 **Hardening** (pt-BR: **Hardening**):
-The second phase of a feature: the v1 cut from the Demo is specified, built with tests, reviewed and shipped.
-_pt-BR_: A segunda fase de uma feature: a v1 cortada da Demo é especificada, construída com testes, revisada e entregue.
+The second phase of a feature (launching the clean v1): the validated Prototype serves as a living behavioral reference while the clean v1 is specified, built once with tests and Standards in the real codebase, reviewed, and shipped.
+_pt-BR_: A segunda fase de uma feature (lançamento da v1 limpa): o Protótipo validado serve de referência viva de comportamento enquanto a v1 limpa é especificada, construída uma vez com testes e Standards na codebase real, revisada e entregue.
 
 **Handoff** (pt-BR: **Handoff**):
 A short document that carries the context of a conversation to another agent, folder, harness or person. It is in transit: it does not go into a commit.
@@ -183,8 +177,8 @@ A change that can be undone after the merge with no loss.
 _pt-BR_: Mudança que dá para desfazer depois do merge sem perda.
 
 **One-way door** (pt-BR: **Porta de mão única**):
-A change that cannot be undone: a destructive migration, lost data, an email sent, a charge made.
-_pt-BR_: Mudança que não dá para desfazer: migração destrutiva, perda de dado, e-mail disparado, cobrança feita.
+A change that cannot be undone without loss (a destructive migration, lost data, an email sent, a charge made), or any change that can weaken its own judge (CI workflows, guard hooks, skills or agent rules, lint/test configuration, security/auth boundaries). Always requires human review and merge.
+_pt-BR_: Mudança que não dá para desfazer sem perda (migração destrutiva, perda de dado, e-mail disparado, cobrança feita), ou qualquer mudança capaz de enfraquecer o próprio juiz (workflows de CI, hooks de guarda, skills ou regras de agente, configuração de lint/testes, fronteiras de segurança/autenticação). Exige sempre review e merge humano.
 
 **Blast radius** (pt-BR: **Raio de impacto**):
 What else can break if the change goes wrong, and how bad it is.

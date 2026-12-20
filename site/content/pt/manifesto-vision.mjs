@@ -305,24 +305,24 @@ export const vision = {
       'Check verifica'
     ],
     bottleneckCaption: 'Antes, a execução restringia a entrega. Agora, a decisão e a verificação precisam acompanhar a capacidade de construir.',
-    workflowCaption: 'Planejamento prova o valor. Hardening transforma o corte aprovado em produção. Cada G é uma decisão de uma pessoa.',
+    workflowCaption: 'Planejamento prova o valor num protótipo descartável. Hardening (v1) constrói e lança o corte aprovado uma vez. Cada G é uma decisão de uma pessoa.',
     gateNames: [
       'Problema aceito',
       'Intent aprovado',
-      'Pronto para demo',
-      'Demo provou valor',
+      'Pronto para o protótipo',
+      'Protótipo provou valor',
       'Plano técnico aprovado',
       'PR pronta para merge',
       'Entregue de verdade'
     ],
     planning: '01 · Provar o valor',
-    hardening: '02 · Construir com rigor',
+    hardening: '02 · Hardening (v1)',
     workflowNodes: [
       'Problema',
       'Intent',
       'Grill',
-      'Demo',
-      'Spec e corte da v1',
+      'Protótipo',
+      'Spec e lançamento da v1',
       'Fatias + implementação',
       'Revisão + PR',
       'Produção + retro'
@@ -331,8 +331,8 @@ export const vision = {
       'Uma dor real',
       'Resultado e limites',
       'Você decide; a IA entrevista',
-      'O usuário experimenta',
-      'O TL decide o que fica',
+      'Ultra-realista fora da main',
+      'Protótipo vira referência viva',
       'Uma entrega demonstrável por fatia',
       'Checks, bot e pessoa',
       'Resultado volta ao sistema'
@@ -352,18 +352,18 @@ export const vision = {
     ],
     smallCaption: 'Se a tentativa revelar uma decisão maior, volte ao planejamento. O rigor acompanha o problema.',
     cut: [
-      'Demo ampla',
-      'Corte da v1',
-      'Hardening',
-      'Produção'
+      'Protótipo ultra-realista',
+      'Spec da v1',
+      'Hardening (v1)',
+      'Lançamento'
     ],
     cutNotes: [
-      'Explore possibilidades',
-      'Escolha o que provou valor',
-      'Reaproveite ou reescreva',
+      'Explore fora da produção',
+      'Referência viva e escopo',
+      'Construa limpa uma vez',
       'Só o corte aprovado'
     ],
-    cutCaption: 'A demo pode ser grande. A versão de produção é um corte deliberado, aprovado no G4.',
+    cutCaption: 'O protótipo é descartável e pode explorar amplo. A v1 nasce limpa no hardening, no escopo aprovado no G4.',
     risk: [
       'Verificar',
       'Merge',

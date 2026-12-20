@@ -1,6 +1,6 @@
 # MarsAI
 
-> An open-source (Apache 2.0) development workflow for AI coding agents, built by V4 Company. Skills, subagents and gates that take a change from problem to production: demo first, hardening after. Works with Claude Code, Codex, Cursor, OpenCode, Gemini CLI and Windsurf.
+> An open-source (Apache 2.0) development workflow for AI coding agents, built by V4 Company. Skills, subagents and gates that take a change from problem to production: prototype first, clean v1 after. Works with Claude Code, Codex, Cursor, OpenCode, Gemini CLI and Windsurf.
 
 Install with: `npx skills@latest add {{repo}}`
 

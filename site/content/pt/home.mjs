@@ -5,7 +5,7 @@ export const home = {
   hero: {
     eyebrow: ['V4 COMPANY', 'nosso jeito de construir com IA'],
     title: ['A IA escreve o código.', 'Você julga.'],
-    lead: 'O MarsAI é o fluxo de desenvolvimento que a V4 usa com agentes de IA: skills, agentes e gates, da ideia à produção. Primeiro a demo, depois o hardening.',
+    lead: 'O MarsAI é o fluxo de desenvolvimento que a V4 usa com agentes de IA: skills, agentes e gates, da ideia à produção. Primeiro o protótipo, depois a v1.',
     primary: 'Quero testar',
     secondary: 'Ver o fluxo',
     note: 'Código aberto (Apache 2.0). Funciona no Claude Code, Codex, Cursor, OpenCode e qualquer agente com skills.',
@@ -14,8 +14,8 @@ export const home = {
     label: 'COMO UMA IDEIA VIRA ENTREGA',
     items: [
       ['01', 'Planejar', 'Problema, intent e grill. Você decide; o agente pergunta.'],
-      ['02', 'Provar', 'Uma demo que funciona, na mão de um usuário real.'],
-      ['03', 'Endurecer', 'A v1 cortada da demo, com testes, review e PR.'],
+      ['02', 'Provar', 'Um protótipo ultra-realista, na mão de um usuário real.'],
+      ['03', 'Lançar a v1', 'Hardening: a v1 construída limpa uma vez, com testes, review e PR.'],
       ['04', 'Aprender', 'Em produção, o que deu errado vira regra.'],
     ],
     link: 'Veja esse caminho se formar, etapa por etapa',
@@ -44,8 +44,8 @@ export const home = {
     title: 'Duas fases. Sete gates.',
     lead: 'Na primeira fase, liberdade total para descobrir se a ideia presta. Na segunda, qualidade máxima só no que provou valor. Em cada gate, uma pessoa decide se o trabalho avança.',
     cards: [
-      { tag: 'Fase 1 · Planejamento', mode: 'Liberdade total', steps: ['Problema', 'Intent', 'Grill', 'Demo'], tone: 'plan' },
-      { tag: 'Fase 2 · Hardening', mode: 'Qualidade máxima', steps: ['Spec', 'Tickets', 'Build e review', 'PR', 'Produção'], tone: 'hard' },
+      { tag: 'Fase 1 · Planejamento', mode: 'Liberdade total', steps: ['Problema', 'Intent', 'Grill', 'Protótipo'], tone: 'plan' },
+      { tag: 'Fase 2 · Hardening (v1)', mode: 'Qualidade máxima', steps: ['Spec da v1', 'Tickets', 'Build e review', 'PR', 'Lançamento'], tone: 'hard' },
     ],
     cta: 'Explorar o mapa',
   },
@@ -64,8 +64,8 @@ export const home = {
     title: 'O tamanho da mudança muda o caminho.',
     items: [
       { scenario: 'bug', title: 'É bug, ajuste pequeno ou débito técnico?', text: 'Fast track: implemente direto, com checks e review.' },
-      { scenario: 'feature', title: 'É uma feature?', text: 'Comece pelo problema. A demo vem antes de qualquer engenharia.' },
-      { scenario: 'how', title: 'Já sabe o quê e falta o como?', text: 'Sem demo: direto para a spec.' },
+      { scenario: 'feature', title: 'É uma feature?', text: 'Comece pelo problema. O protótipo ultra-realista vem antes de qualquer engenharia de produção.' },
+      { scenario: 'how', title: 'Já sabe o quê e falta o como?', text: 'Sem protótipo: direto para a spec.' },
     ],
     go: 'Explorar',
   },
@@ -84,7 +84,7 @@ export const home = {
     text: [
       'O fluxo parte das [skills de Matt Pocock](https://github.com/mattpocock/skills), adaptadas sob licença MIT. Mantemos os nomes para conectar este guia aos materiais dele.',
       'O repositório nasceu como uma adaptação do [Ring](https://github.com/LerianStudio/ring), da Lerian Studio, sob licença Apache 2.0.',
-      'A V4 acrescenta a demo antes do hardening, os gates, o trabalho entre repositórios e o review que corrige o código.',
+      'A V4 acrescenta o protótipo ultra-realista antes da v1, os gates, o trabalho entre repositórios e o review que corrige o código.',
     ],
     link: 'Conheça o trabalho do Matt',
   },

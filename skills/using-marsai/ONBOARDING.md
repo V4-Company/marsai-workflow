@@ -25,7 +25,7 @@ Return a short map, backed by the files you inspected:
 
 | Part of MarsAI | What to connect in this project |
 | --- | --- |
-| Demo and technical refinement | The chosen repository, architecture boundaries, reusable components and reference feature |
+| Prototype and technical refinement | The chosen repository, architecture boundaries, reusable components and reference feature |
 | Implementer | The existing scaffold or generator and reference code; name the `Implementation guide:` skill when one exists |
 | Reviewer | The paths to existing architecture decisions and coding Standards; use a `Standards extension:` skill for shared team rules when available |
 | Checks | The actual lint, typecheck, test and CI commands; distinguish commands found from commands you successfully ran |

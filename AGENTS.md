@@ -1,6 +1,6 @@
 # MarsAI Workflow (`V4-Company/marsai-workflow`)
 
-This repository contains **MarsAI**, an open-source AI development workflow: skills, subagent definitions, optional guard hooks, Architecture Decision Records, a bilingual glossary, and the documentation site.
+This repository contains **MarsAI**, an open-source AI development workflow (**Prototype first, clean v1 after**): skills, subagent definitions, optional guard hooks, Architecture Decision Records, a bilingual glossary, and the documentation site.
 
 ## Repository layout
 

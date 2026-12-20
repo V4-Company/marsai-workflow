@@ -305,24 +305,24 @@ export const vision = {
       'Check verifies'
     ],
     bottleneckCaption: 'Execution used to constrain delivery. Now decisions and verification must keep up with the capacity to build.',
-    workflowCaption: 'Planning proves value. Hardening takes the approved scope to production. Every G is a person’s decision.',
+    workflowCaption: 'Planning proves value in a disposable prototype. Hardening (v1) builds and launches the approved cut once. Every G is a person’s decision.',
     gateNames: [
       'Problem accepted',
       'Intent approved',
-      'Ready for demo',
-      'Demo proved value',
+      'Ready for prototype',
+      'Prototype proved value',
       'Technical plan approved',
       'PR ready to merge',
       'Delivered for real'
     ],
     planning: '01 · Prove the value',
-    hardening: '02 · Build with rigor',
+    hardening: '02 · Hardening (v1)',
     workflowNodes: [
       'Problem',
       'Intent',
       'Grill',
-      'Demo',
-      'Spec and v1 scope',
+      'Prototype',
+      'v1 spec and launch',
       'Slices + implementation',
       'Review + PR',
       'Production + retro'
@@ -331,8 +331,8 @@ export const vision = {
       'A real pain',
       'Outcome and limits',
       'You decide; AI interviews',
-      'The user tries it',
-      'The TL decides what stays',
+      'Ultra-realistic outside main',
+      'Prototype as living reference',
       'One demonstrable delivery per slice',
       'Checks, bot and person',
       'Outcomes return to the system'
@@ -352,18 +352,18 @@ export const vision = {
     ],
     smallCaption: 'If the attempt reveals a bigger decision, return to planning. Rigor follows the problem.',
     cut: [
-      'Broad demo',
-      'v1 scope',
-      'Hardening',
-      'Production'
+      'Ultra-realistic prototype',
+      'v1 spec',
+      'Hardening (v1)',
+      'Launch'
     ],
     cutNotes: [
-      'Explore possibilities',
-      'Choose what proved value',
-      'Reuse or rewrite',
+      'Explore outside production',
+      'Living reference and scope',
+      'Build cleanly once',
       'Only the approved scope'
     ],
-    cutCaption: 'The demo can be broad. The production version is a deliberate cut, approved at G4.',
+    cutCaption: 'The prototype is disposable and can explore broadly. The v1 is built cleanly once in hardening, within the scope approved at G4.',
     risk: [
       'Verify',
       'Merge',

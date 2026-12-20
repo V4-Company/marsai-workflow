@@ -30,6 +30,7 @@ A PR title usually becomes a commit message: follow the repository's convention.
 Write the body following [BODY.md](BODY.md): structure, writing rules, evidence, merge danger and diagrams. Read it before writing.
 
 - If the repository has a PR template, the template's sections take precedence, and the BODY.md rules apply inside them. Delete the template instructions that are left unfilled.
+- **A PR cannot weaken its own judge.** Any PR that touches CI workflows, guard hooks, skills or agent rules, lint or test configuration, security or auth boundaries, or destructive database migrations is always classified as a **one-way door** (high-risk human gate) in Merge danger, so automated merge flows (`full-send`) always stop at `full-stop` for human review and merge (ADR 0018).
 - **Say that a check passed only if you saw it pass.** Separate what was validated locally from what still depends on CI.
 - Include the Linear issue and the call or transcript references that are in the context, so the automated reviewers find the context. Do not invent a reference and do not expose sensitive transcript content.
 - A draft PR gets a short description, with what it will deliver and what is still missing. The full body goes in when it leaves draft.

@@ -1,6 +1,6 @@
 ---
 name: to-spec
-description: "Turns what has already been decided into a spec published on the Linear parent issue, anchored in the current code. After a demo, it cuts the v1 from it. Use after a demo that proved its value, after a grill when the only open question is how to build, or when there is a call transcript with decisions, a feature to refine, or someone asks to write the issue, the job story or the tech refinement."
+description: "Turns what has already been decided into a spec published on the Linear parent issue, anchored in the current code. After a validated prototype, it uses it as a living reference to design the clean v1. Use after a prototype that proved its value, after a grill when the only open question is how to build, or when there is a call transcript with decisions, a feature to refine, or someone asks to write the issue, the job story or the tech refinement."
 ---
 
 # To spec
@@ -9,7 +9,7 @@ Synthesise what has already been decided into a spec and publish it on the Linea
 
 ## 1. Gather what already exists
 
-- **There was a demo**: read its branch, and the feedback and decision on the issue. The spec describes the v1, which is smaller than the demo. Propose the cut and, part by part, what is reused from the demo and what is rewritten; the person confirms both with the tech lead before you write. A demo built outside the codebase gives the cut and nothing to reuse: every part is rewritten, and the fit with the system goes into the risks (ADR 0014).
+- **There was a prototype**: read its artifacts or branch, and the feedback and decision on the issue. The prototype is a disposable, living behavioral reference — not code to patch into production. Use it to design and build the clean v1 once in the real codebase, propose the v1 scope cut (what is in v1 and what stays out) for confirmation with the person and tech lead before writing, and name integration with the existing system in the risks (ADR 0014). Only when a narrow behind-a-flag experiment with real data ran inside the codebase, note what is replaced versus kept.
 - **There was a grill in this conversation**: the decisions are here. Use them.
 - **You were given a Wayfinder map**: read the index and the resolutions of the relevant children in Linear. Use the decisions as the source of the spec and link the map. Design questions that are still open go back to the map before they become implementation slices.
 - **The input is a transcript, an issue or a request**: extract the decisions, the constraints and the questions that remain. A question that changes what the spec needs to state goes to `grill-with-docs`, limited to those questions. A peripheral question becomes an open question, with an owner.

@@ -86,7 +86,10 @@ Only what you saw run goes in. The Tests line is for the gates and the counts.
 It tells the reviewer how much attention the PR asks for. It stays visible, outside `<details>`, and is the last thing in the main body.
 
 - **Two-way door**: the merge can be reverted and the previous state restored with no loss. This is the case for most PRs.
-- **One-way door**: reverting the code does not undo the effect. A migration that deletes or transforms data, an email already sent or a charge already made, a published event that another service has already consumed, a contract a customer comes to depend on. A small change can be one-way: assess the effect, not the size of the diff.
+- **One-way door**: reverting the code does not undo the effect, or the PR can weaken its own judge. This covers:
+  - irreversible runtime effects: a destructive database migration or data transformation, an email already sent or a charge already made, a published event another service already consumed, a contract a customer comes to depend on;
+  - **guardrail and judge boundaries (always one-way)**: any change to **CI workflows, guard hooks, skills or agent rules, lint or test configuration, security or auth boundaries, or destructive database migrations**. A PR cannot weaken its own judge, so these always require human review and merge (`full-send` stops at `full-stop`, ADR 0018).
+  A small change can be one-way: assess the effect and the files touched, not the size of the diff.
 - **Blast radius**: what else can break if the change goes wrong, and how serious it is. One word for the reach (local, service, between services, customer) and one sentence with the consequence. When the change touches an event or a contract, the event catalog says who consumes it: consult it before writing "local".
 
 When in doubt between the two doors, declare one-way and give the reason. The section guides the review; the team's approval rule stays the same.

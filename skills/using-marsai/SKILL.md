@@ -15,17 +15,17 @@ When the person is trying MarsAI for the first time, calls it to get started, or
 
 ## Main path
 
-Choose the size of the path before starting. A feature goes through both phases. A bug, a small adjustment and tech debt skip the first phase and go straight to `implement`, with checks and review. A feature whose only open question is how to build it skips the demo and starts at `to-spec`.
+Choose the size of the path before starting. A feature goes through both phases. A bug, a small adjustment and tech debt skip the first phase and go straight to `implement`, with checks and review. A feature whose only open question is how to build it skips the prototype and starts at `to-spec`.
 
 **Phase 1, planning: total freedom.** It finds out whether the idea is worth building.
 
 1. **The problem and the intent** are the person's, written in the issue before any solution: who is affected and with what impact (gate G0), then the problem, the expected result, how success is measured and what is out of scope (gate G1). A card that already exists in the tracker is a valid start: read it, say which parts of G0 and G1 it already answers, and ask only for what is missing.
-2. **`/grill-with-docs`** sharpens the idea by interview. The agent asks and fetches the facts; the person decides. Along the way the repository's glossary (`CONTEXT.md`) and decisions (`docs/adr/`) are recorded. It ends with the hypotheses the demo will test and who will use it (gate G2). When the grill reveals too many questions for one conversation, `/wayfinder` keeps a decision map in Linear and picks them up session by session. One design question that can only be settled by seeing it work goes to `/prototype`, in another agent, through `/handoff`.
-3. **`/demo`** builds a first version that works. A real user uses it and the person gives the verdict (gate G3). It runs, in order of preference, in production behind a feature flag for selected users, in development with the user, or outside the codebase as a last resort (ADR 0014). The verdict sends it to hardening, back to the grill for another demo, or ends the idea. General release waits for hardening.
+2. **`/grill-with-docs`** sharpens the idea by interview. The agent asks and fetches the facts; the person decides. Along the way the repository's glossary (`CONTEXT.md`) and decisions (`docs/adr/`) are recorded. It ends with the hypotheses the prototype will test and who will use it (gate G2). When the grill reveals too many questions for one conversation, `/wayfinder` keeps a decision map in Linear and picks them up session by session. One design question that can only be settled by seeing it work goes to a quick `/prototype` spike, in another agent, through `/handoff`.
+3. **`/prototype`** closes Phase 1 with an ultra-realistic interactive prototype outside production code — disposable, clickable, with realistic mock data — so a real user validates value, UX and business rules before any production engineering (gate G3, ADR 0014). When the core risk is real production data, latency or AI/algorithm behavior rather than UX or flow, it uses a narrow behind-a-flag experiment with real data instead. The verdict sends it to hardening, back to the grill for another prototype, or ends the idea. General release waits for hardening.
 
-**Phase 2, hardening: maximum quality.** Only what the demo proved gets here.
+**Phase 2, hardening: launching the clean v1.** Only what the prototype proved gets here.
 
-4. **`/to-spec`** cuts the v1 from the demo, reads the current code and publishes the spec in the Linear parent issue, with what is reused, what is rewritten and the risk level. It does not interview: it synthesises what has already been decided. The plan goes down to the program design and is approved in a session of up to 30 minutes with the tech lead, the PM and the developer responsible; the tech lead decides (gate G4, ADR 0015).
+4. **`/to-spec`** uses the validated prototype as a living behavioral reference, cuts the v1 scope, reads the current code and publishes the spec in the Linear parent issue to build the clean v1 once, with the risk level. It does not interview: it synthesises what has already been decided. The plan goes down to the program design and is approved in a session of up to 30 minutes with the tech lead, the PM and the developer responsible; the tech lead decides (gate G4, ADR 0015).
 5. **`/to-tickets`** maps the repositories touched and cuts the spec into vertical slices in Linear, with the blocking relations between them.
 6. **`/implement-spec`** takes the whole spec to reviewed code: it goes through the slices of the parent issue in blocking order, with one implementer per slice, verifies the checks, goes through the review and delivers one PR per repository, or one per slice when the whole would be too large to read well. It runs alone, and keeps the issues updated.
 7. **`/branch-review`** is the reviewer: it applies the standards, checks against the ticket and the program design, fixes and commits. `implement-spec` and `implement` already call it; use it on its own to review a branch.
@@ -37,8 +37,8 @@ Keep steps 4 and 5 in the same conversation when they fit in it. With Wayfinder,
 
 ## With the person or alone
 
-- **With the person, question by question**: the grill, the verdict on the demo and the refinement session. It is where their time pays off most.
-- **Alone, stopping only for a decision**: the code of the demo, spec, tickets, implementation, review, PR and follow-up. The agent stops when a design decision is missing, when a check does not go green or when the work would depart from what was agreed.
+- **With the person, question by question**: the grill, the verdict on the prototype and the refinement session. It is where their time pays off most.
+- **Alone, stopping only for a decision**: the prototype, spec, tickets, implementation, review, PR and follow-up. The agent stops when a design decision is missing, when a check does not go green or when the work would depart from what was agreed.
 
 ## From the cheapest brake to the most expensive
 

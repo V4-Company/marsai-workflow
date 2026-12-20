@@ -14,7 +14,7 @@ Derived skills:
 - `skills/retro/` (from `retro`)
 - `skills/open-pr/BODY.md`, only the "Other views" section (from `pr`, which in turn credits the `show-me` skill by Dex Horthy, HumanLayer)
 - `skills/using-marsai/` (the flow-map format, from `ask-matt`)
-- `skills/prototype/` (from `prototype`, extended for cross-service flows)
+- `skills/prototype/` (from `prototype`, extended for cross-service flows and Phase 1 ultra-realistic interactive prototypes)
 - `skills/to-spec/` and `skills/to-tickets/` (from `to-spec` and `to-tickets`, extended with structured product discovery)
 - `skills/implement/` (from `implement`)
 - `skills/implement-spec/` (from `implement-spec`)
@@ -109,7 +109,7 @@ SOFTWARE.
 
 ## tstack (Theo Browne)
 
-`skills/sol-loop/`, `skills/full-send/` and `skills/full-stop/` adapt the skills of the same names in tstack by Theo Browne, commit `1085050f3baed1ac724caa4a8166145fb2ac88af`: <https://github.com/t3dotgg/tstack/tree/1085050f3baed1ac724caa4a8166145fb2ac88af/skills>. The reviewer of `sol-loop` can be another model from another provider; `full-send` merges by itself only a two-way door ([ADR 0018](docs/adr/0018-full-send-merges-a-two-way-door-alone.md)) and goes through `open-pr` and `babysit-pr`. Its full license is included below and in each skill's `LICENSE.txt`.
+`skills/sol-loop/`, `skills/full-send/` and `skills/full-stop/` adapt the skills of the same names in tstack by Theo Browne, commit `1085050f3baed1ac724caa4a8166145fb2ac88af`: <https://github.com/t3dotgg/tstack/tree/1085050f3baed1ac724caa4a8166145fb2ac88af/skills>. The reviewer of `sol-loop` can be another model from another provider; `full-send` merges by itself only a two-way door that cannot weaken its own judge ([ADR 0018](docs/adr/0018-full-send-merges-a-two-way-door-alone.md)) and goes through `open-pr` and `babysit-pr`. Its full license is included below and in each skill's `LICENSE.txt`.
 
 ```text
 MIT License

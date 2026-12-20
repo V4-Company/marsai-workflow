@@ -27,7 +27,7 @@ export const map = {
   rowY: [60, 164, 326, 406, 524, 604, 722],
   phases: [
     { label: 'Phase 1 · Planning', mode: 'total freedom', rows: [0, 1], tone: 'plan' },
-    { label: 'Phase 2 · Hardening', mode: 'maximum quality', rows: [2, 6], tone: 'hard', labelX: 170 },
+    { label: 'Phase 2 · Hardening (v1)', mode: 'maximum quality', rows: [2, 6], tone: 'hard', labelX: 170 },
   ],
   nodes: [
     { id: 'comecar', label: 'Start', kind: 'pessoa', col: 0, row: 0, skill: 'marsai-mode', tag: 'marsai-mode' },
@@ -37,9 +37,9 @@ export const map = {
     { id: 'grill', label: 'Grill', kind: 'pessoa', col: 3, row: 0, skill: 'grill-with-docs' },
     { id: 'wayfinder', label: 'Wayfinder', kind: 'pessoa', col: 3, row: 1, skill: 'wayfinder', optional: true, tag: 'decision map' },
     { id: 'd-how', label: 'Only the how left?', kind: 'routing', col: 4, row: 0 },
-    { id: 'demo', label: 'Demo', kind: 'agente', col: 4, row: 1, skill: 'demo', person: true },
+    { id: 'demo', label: 'Prototype', kind: 'agente', col: 4, row: 1, skill: 'prototype', person: true },
 
-    { id: 'spec', label: 'Spec', kind: 'agente', col: 0, row: 2, skill: 'to-spec', tag: 'v1 cut · plan' },
+    { id: 'spec', label: 'Spec', kind: 'agente', col: 0, row: 2, skill: 'to-spec', tag: 'v1 spec & launch' },
     { id: 'tickets', label: 'Tickets', kind: 'agente', col: 1, row: 2, skill: 'to-tickets', person: true },
     { id: 'implement-spec', label: 'implement-spec', kind: 'agente', col: 2, row: 2, skill: 'implement-spec' },
     { id: 'implement', label: 'implement', kind: 'agente', col: 2, row: 3, skill: 'implement', tag: 'fast track' },
@@ -107,12 +107,12 @@ export const map = {
 
     // The shortcuts: the "yes" of each routing decision.
     { from: 'd-small', to: 'implement', route: 'rail', shortcut: 'small', label: 'yes', labelSegment: 0, labelAt: 0.1, note: 'small task: straight to implementation', noteSegment: 2 },
-    { from: 'd-how', to: 'spec', side: 'right', via: [[958, 82], [958, 276], [142, 276]], toDx: 30, shortcut: 'how', label: 'yes', labelSegment: 0, note: 'only the how left: straight to the spec, no demo', noteSegment: 2, noteAt: 0.3 },
+    { from: 'd-how', to: 'spec', side: 'right', via: [[958, 82], [958, 276], [142, 276]], toDx: 30, shortcut: 'how', label: 'yes', labelSegment: 0, note: 'only the how left: straight to spec, no prototype', noteSegment: 2, noteAt: 0.3 },
 
     // The way back from a gate. Drawn only while the journey uses it.
     { from: 'g1', to: 'intent', route: 'under', depth: 14, jump: true, label: 'adjust' },
     { from: 'g2', to: 'grill', side: 'left', via: [[700, 134]], toSide: 'bottom', toDx: 30, jump: true, label: 'question' },
-    { from: 'g3', to: 'demo', route: 'vhv', midY: 238, jump: true, label: 'adjust demo' },
+    { from: 'g3', to: 'demo', route: 'vhv', midY: 238, jump: true, label: 'adjust prototype' },
     { from: 'g3', to: 'grill', route: 'vhv', midY: 140, toDx: -30, jump: true, label: 'rethink', labelSegment: 0 },
     { from: 'g4', to: 'spec', route: 'under', depth: 14, jump: true, label: 'redo' },
     { from: 'g5', to: 'babysit', route: 'v', jump: true, label: 'fix' },
@@ -127,7 +127,7 @@ export const map = {
       line: 'A bug, a small adjustment or tech debt: one behavior, with clear scope and no open design decision.',
       points: [
         'Yes: the developer takes the problem straight to [[implement]], with the implementer, checks and review. A bug starts with a test that reproduces it.',
-        'No: it is a feature. It follows the complete path, with intent, grill and demo.',
+        'No: it is a feature. It follows the complete path, with intent, grill and ultra-realistic prototype.',
       ],
       choices: {
         options: [
@@ -138,15 +138,15 @@ export const map = {
     },
     'd-how': {
       title: 'Is how to build it the only thing left?',
-      line: 'The demo exists to prove value. When the value is already clear and the decisions are made, it adds nothing.',
+      line: 'The prototype exists to prove value. When the value is already clear and the decisions are made, it adds nothing.',
       points: [
-        'Yes: skip the demo and go to [[to-spec]], which writes the technical plan.',
-        'No: the value is still in doubt. Build the demo and put it in the hands of a user.',
+        'Yes: skip the prototype and go to [[to-spec]], which writes the technical plan for v1.',
+        'No: the value is still in doubt. Build the ultra-realistic prototype and put it in the hands of a user.',
       ],
       choices: {
         options: [
-          { label: 'No: prove the value in a demo', goto: 'g2' },
-          { label: 'Yes: straight to the spec, no demo', goto: 'spec', path: 'how' },
+          { label: 'No: prove the value in a prototype', goto: 'g2' },
+          { label: 'Yes: straight to spec, no prototype', goto: 'spec', path: 'how' },
         ],
       },
     },
@@ -195,9 +195,9 @@ export const map = {
       line: 'The PM, the developer and the agent challenge the plan. The agent asks the hard questions.',
       points: [
         'It asks, finds the facts in the code and recommends. You decide.',
-        'It settles the business rules, lists the hypotheses the demo will test and decides who will use the demo.',
+        'It settles the business rules, lists the hypotheses the prototype will test and decides who will use the prototype.',
         'A resolved term goes into the glossary right away. A decision that is hard to undo becomes an ADR.',
-        'A design question that can only be settled by seeing it work goes to a [[prototype|prototype]], in another agent.',
+        'A design question that can only be settled by seeing it work goes to a [[prototype|quick prototype spike]], in another agent.',
       ],
       records: ['Grill summary', 'CONTEXT.md', 'docs/adr/'],
       links: ['grill-with-docs', 'prototype'],
@@ -214,30 +214,31 @@ export const map = {
       points: [
         'It records in the tracker a destination, the decisions made and what cannot be specified yet.',
         'Each child issue is a question to resolve, with the blockers between them. It is not an implementation slice.',
-        'Pick up one unblocked question per session. With the path clear, the grill closes and the demo starts.',
+        'Pick up one unblocked question per session. With the path clear, the grill closes and the prototype starts.',
       ],
       person: 'You decide the destination and the design choices. The agent investigates and keeps the map.',
       records: ['Decision map', 'Questions and blockers'],
     },
     demo: {
-      line: 'A v1 that works, inside the codebase whenever possible. Ugly on the inside, real on the outside.',
+      title: 'Ultra-realistic prototype',
+      line: 'Disposable and clickable outside production code, with realistic mock data. Feels real outside, leaves zero clutter in the codebase.',
       points: [
-        'Half a day to two days. More than that? Break the problem down.',
-        'Where it runs, in order of preference: production behind a feature flag, for selected users; development, with the user using it; outside the codebase, as a last resort, with none of its code reused. Inside the codebase it lives on a `demo/<name>` branch.',
-        'No focus on architecture: the Standards and the review wait for hardening.',
-        'A production experiment needs explicit approval from the area owner, the flag off for everyone else, a restricted audience, protected data, safety checks and rollback. Production writes need explicit approval. Full hardening comes before general release.',
-        'The verdict sends it to hardening, back to the grill for another demo, or drops the idea.',
+        'Minutes to hours (up to a couple of days for larger flows). More than that? Split into smaller hypotheses.',
+        'Runs outside production code, in a standalone folder or disposable `prototype/<name>` branch — never merges to `main`.',
+        'No focus on architecture: the Standards, tests and review enter in hardening, when the clean v1 is built once.',
+        'Narrow exception: only when the core risk is real production data, latency, or AI behavior does a behind-a-flag experiment run, with explicit approval, a restricted audience, protected data, safety checks and rollback.',
+        'The verdict sends it to hardening (building the clean v1), asks to refine the prototype, returns to the grill, or drops the idea.',
       ],
-      person: 'A real user uses the demo, not just sees it. The verdict is yours.',
-      records: ['Demo running (branch and link)', 'Video or GIF', 'Feedback and decision'],
+      person: 'A real user uses the prototype, not just sees it. The verdict is yours.',
+      records: ['Prototype running (link or `prototype/<name>` branch)', 'Video or GIF', 'Feedback and decision'],
     },
     spec: {
-      title: 'Cut and technical plan',
-      line: 'The demo proved its value. Now cut the v1 and plan.',
+      title: 'v1 spec and launch',
+      line: 'The prototype proved its value. Use it as a living reference and build the clean v1 once.',
       points: [
-        'The v1 is smaller than the demo.',
-        'For each part: reuse what the demo did or rewrite from scratch. After a demo outside the codebase, everything is rewritten.',
-        'Architecture, data model and security defined, with evidence from the current code.',
+        'The disposable prototype serves as a living behavioral reference — never dirty code to patch into production.',
+        'Defines the v1 scope cut (what is in now and what stays out) and builds the clean v1 once in the real codebase.',
+        'Architecture, data model and security defined, with evidence from the current code and integration risks called out.',
         'The plan goes down to the program design: the new pieces with their types and signatures, where they plug into the existing code and where each test hooks in. It also lists the slices and their order.',
         'It assigns a risk level, which sets how much attention the PR will call for.',
         'It is approved in a refinement session of up to 30 minutes, with the tech lead, the PM and the developer responsible. The tech lead decides, and the session names who reads the PRs.',
@@ -271,7 +272,7 @@ export const map = {
       points: [
         'It is the same path through the implementer, checks and review, for one thing only.',
         'A bug starts with a test that reproduces it.',
-        'If the only open question is how to do it, no demo is needed.',
+        'If the only open question is how to do it, no prototype is needed.',
       ],
     },
     implementador: {
@@ -406,23 +407,23 @@ export const map = {
       exits: [{ tone: 'yes', label: 'Yes: grill with docs', goto: 'grill' }, { tone: 'adjust', label: 'Adjust: rewrite the intent', goto: 'intent' }],
     },
     g2: {
-      question: 'Ready for the demo?',
+      question: 'Ready for the prototype?',
       who: 'The developer who owns the area, with the PM',
-      done: ['No open question blocks the demo', 'The business rules are settled', 'The hypotheses are listed', 'What counts as success is defined'],
+      done: ['No open question blocks the prototype', 'The business rules are settled', 'The hypotheses are listed', 'What counts as success is defined'],
       out: ['Grill summary', 'CONTEXT.md and ADRs updated'],
-      exits: [{ tone: 'yes', label: 'Yes: build the demo', goto: 'demo' }, { tone: 'adjust', label: 'Open question: back to the grill', goto: 'grill' }],
+      exits: [{ tone: 'yes', label: 'Yes: build the prototype', goto: 'demo' }, { tone: 'adjust', label: 'Open question: back to the grill', goto: 'grill' }],
     },
     g3: {
-      question: 'Does the demo fulfill the intent?',
+      question: 'Does the prototype solve the intent?',
       who: 'PM and stakeholder, together, based on real use',
-      done: ['The issue records where the demo ran and why a higher-ranked option was not possible', 'A real user used it, not just saw it', 'The feedback is recorded', 'The decision is made'],
-      out: ['Demo running (branch and link)', 'Video or GIF', 'Feedback and decision'],
-      exits: [{ tone: 'yes', label: 'Yes: hardening', goto: 'spec' }, { tone: 'adjust', label: 'Adjust: a new demo', goto: 'demo' }, { tone: 'adjust', label: 'Rethink: back to the grill, then another demo', goto: 'grill' }, { tone: 'no', label: 'No: drop the idea and record why' }],
+      done: ['The issue records the disposable prototype (or the rationale for the narrow behind-a-flag exception)', 'A real user used it, not just saw it', 'The feedback is recorded', 'The decision is made'],
+      out: ['Prototype running (link or `prototype/<name>` branch)', 'Video or GIF', 'Feedback and decision'],
+      exits: [{ tone: 'yes', label: 'Yes: build the v1', goto: 'spec' }, { tone: 'adjust', label: 'Refine prototype', goto: 'demo' }, { tone: 'adjust', label: 'Rethink: back to the grill, then another prototype', goto: 'grill' }, { tone: 'no', label: 'No: drop the idea and record why' }],
     },
     g4: {
       question: 'Technical plan approved?',
       who: 'The tech lead decides, with the PM and the developer responsible, in a session of up to 30 minutes',
-      done: ['The scope of the v1 is cut', 'Decision: reuse or rewrite', 'Architecture and data model defined', 'Program design defined: the new pieces, where they plug in and where each test hooks in', 'Security defined', 'How to measure the result in production is defined', 'Risk level defined', 'The slices and their order are agreed', 'Who reads the PRs is named'],
+      done: ['The scope of the v1 is cut', 'Validated prototype as living reference to build the clean v1 once', 'Architecture and data model defined', 'Program design defined: the new pieces, where they plug in and where each test hooks in', 'Security defined', 'How to measure the result in production is defined', 'Risk level defined', 'The slices and their order are agreed', 'Who reads the PRs is named'],
       out: ['Scope of the v1', 'Technical plan', 'Risk level', 'Record of the session'],
       exits: [{ tone: 'yes', label: 'Yes: build', goto: 'tickets' }, { tone: 'adjust', label: 'Redo: a new plan', goto: 'spec' }],
     },
@@ -445,19 +446,19 @@ export const map = {
     {
       id: 'feature',
       label: 'Complete path',
-      say: 'A feature goes through every step: demo first, hardening after. Seven gates along the way.',
+      say: 'A feature goes through every step: ultra-realistic prototype first, hardening (clean v1 launch) after. Seven gates along the way.',
       path: ['comecar', 'problema', 'd-small', 'g0', 'intent', 'g1', 'grill', 'd-how', 'g2', 'demo', 'g3', 'spec', 'g4', 'tickets', 'implement-spec', 'implementador', 'checks', 'review', 'pr', 'ci', 'hermes', 'humano', 'g5', 'merge', 'producao', 'g6', 'retro'],
     },
     {
       id: 'large',
       label: 'The grill got big',
-      say: 'The questions do not fit in one conversation: a decision map organizes them before the demo.',
+      say: 'The questions do not fit in one conversation: a decision map organizes them before the prototype.',
       path: ['comecar', 'problema', 'd-small', 'g0', 'intent', 'g1', 'grill', 'wayfinder', 'grill', 'd-how', 'g2', 'demo', 'g3', 'spec', 'g4', 'tickets', 'implement-spec', 'implementador', 'checks', 'review', 'pr', 'ci', 'hermes', 'humano', 'g5', 'merge', 'producao', 'g6', 'retro'],
     },
     {
       id: 'how',
       label: 'Only the how left',
-      say: 'The value is already clear and the only open question is how to build it: no demo, straight to the spec.',
+      say: 'The value is already clear and the only open question is how to build it: no prototype, straight to the spec.',
       path: ['comecar', 'problema', 'd-small', 'g0', 'intent', 'g1', 'grill', 'd-how', 'spec', 'g4', 'tickets', 'implement-spec', 'implementador', 'checks', 'review', 'pr', 'ci', 'hermes', 'humano', 'g5', 'merge', 'producao', 'g6', 'retro'],
     },
     {
@@ -501,8 +502,8 @@ export const botDimensions = [
 export const decisionPoints = [
   ['Problem and intent', 'What to solve, for whom, and how to measure it', 'The agent reads the card, when one exists, and asks only for what is missing'],
   ['Grill', 'Every design decision', 'The agent asks, brings the facts and recommends'],
-  ['Demo', 'Where the demo runs, and whether it fulfills the intent, based on real use', 'The agent builds the demo and prepares the script'],
-  ['Spec', 'The cut of the v1, what to reuse and the risk level. The tech lead approves the plan in the refinement session', 'The agent reads the code, writes the plan down to the program design and prepares the session'],
+  ['Prototype', 'Whether the ultra-realistic prototype solves the intent (and whether the behind-a-flag exception applies), based on real use', 'The agent builds the disposable prototype and prepares the script'],
+  ['Spec', 'The clean v1 scope cut and risk level. The tech lead approves the plan in the refinement session', 'The agent uses the prototype as a living reference, reads the code, writes the plan down to the program design and prepares the session'],
   ['Tickets', 'Whether the slices are cut right', 'The agent drafts the slices and publishes them'],
   ['Implement', 'Only what the spec did not decide', 'The agent implements, tests and integrates'],
   ['Review', 'What would change behavior or a contract, and any change to the agreed design', 'The reviewer fixes the rest, brings a local departure back in line with the design and commits'],
@@ -514,17 +515,17 @@ export const decisionPoints = [
 export const decisions = [
   {
     title: 'One entry point leads the work from start to finish, with its path as a checklist',
-    body: 'You say what you want in one sentence and the agent recommends the size and the path; you confirm them. The path becomes a checklist with its gates, and what was skipped keeps its reason. One question decides whether it needs a demo: can we tell it is right from the tests, or only when a user uses it?',
+    body: 'You say what you want in one sentence and the agent recommends the size and the path; you confirm them. The path becomes a checklist with its gates, and what was skipped keeps its reason. One question decides whether it needs a prototype: can we tell it is right from the tests, or only when a user uses it?',
     adr: '0017-one-entry-leads-the-whole-work.md',
   },
   {
-    title: 'A demo prefers real use behind a flag',
-    body: "A demo is worth as much as the user's reaction, and that reaction can be trusted most where the feature will really be used. In order of preference: production behind a feature flag for selected users, with approval, protected data and rollback; development, with the user; outside the codebase, as a last resort. The verdict leads to hardening, back to the grill or to dropping the idea.",
+    title: 'Ultra-realistic prototype outside production code, with a narrow behind-a-flag exception',
+    body: 'In Phase 1, the default validation is an ultra-realistic, interactive, 100% disposable prototype outside production code so a real user validates value, UX and rules without dirtying the codebase. A narrow behind-a-flag production experiment applies only when the core risk is real data, latency or AI behavior — with explicit approval, a restricted audience, protected data and rollback. After validation, Phase 2 builds the clean v1 once.',
     adr: '0014-a-demo-prefers-real-use-behind-a-flag.md',
   },
   {
-    title: 'A feature proves its value in a demo before hardening',
-    body: "With agents, building a version that works costs hours. Deciding what to build is still expensive. So the cheap thing answers the expensive question first: the demo goes into a user's hands, and only what it proved gets real engineering.",
+    title: 'A feature proves its value in a prototype before the clean v1',
+    body: "With agents, building a disposable ultra-realistic prototype takes hours. Deciding what to build is still expensive. So the cheap thing answers the expensive question first: the prototype goes into a real user's hands, and only what proved its value becomes the clean v1 in hardening.",
     adr: '0010-a-feature-proves-its-value-in-a-demo.md',
   },
   {
@@ -538,8 +539,8 @@ export const decisions = [
     adr: '0016-the-code-follows-the-agreed-design.md',
   },
   {
-    title: 'Full send merges a two-way door without a human reading it',
-    body: 'When you say "full send", the agent takes the work to a merged pull request on its own: it proves the change, a model from another provider reviews it, and it follows the PR until CI and the bots are done. It merges by itself only a two-way door, with green checks and a 5 from the review bot; a one-way door stops ready for you, as "full stop" always does. The skills are in the optional extras.',
+    title: 'Full send merges a two-way door without a human reading it — but a PR cannot weaken its own judge',
+    body: 'When you say "full send", the agent takes the work to a merged pull request on its own: it proves the change, a model from another provider reviews it, and it follows the PR until CI and the bots are done. It merges by itself only a two-way door, with green checks and bot approval. Any PR touching CI, hooks, skills, lint/test rules, security/auth, or destructive migrations is deterministically a one-way door and stops at "full stop" for human review: a PR cannot weaken its own judge.',
     adr: '0018-full-send-merges-a-two-way-door-alone.md',
   },
   {
@@ -594,7 +595,7 @@ export const faq = [
     title: 'Getting started',
     items: [
       ['Where do I start?', 'Call [[marsai-mode]] with what you want in one sentence, whether you are a developer or a product person. The agent recommends the path, shows the checklist and sees the work through to the end, stopping at each gate. A card that already exists in the tracker is a valid start: the agent reads it and asks only for what is missing.'],
-      ['Do I always have to go through every step?', 'No. A bug, a small adjustment and tech debt go straight to [[implement]]. If the only open question is how to do it, go to [[to-spec]], with no demo. An issue that already has a spec and slices goes straight to [[implement-spec]]. See the paths on the [map](@map).'],
+      ['Do I always have to go through every step?', 'No. A bug, a small adjustment and tech debt go straight to [[implement]]. If the only open question is how to do it, go to [[to-spec]], with no prototype. An issue that already has a spec and slices goes straight to [[implement-spec]]. See the paths on the [map](@map).'],
       ['How do I get it?', 'Run `npx skills@latest add {{repo}}` in your project, paste the prompt from the [home page](@home) into your agent, or copy the `skills/` folder directly from GitHub. Then run `/using-marsai` once to adapt it to your stack.'],
       ['Does it work outside Claude Code?', 'Yes. The skills are standard Markdown and work with Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Windsurf and any other agent that reads skills.'],
       ['How do I call a skill?','From the `/` menu, by its name: `/to-spec`. Agents do not show up in the menu: the skills dispatch them.'],
@@ -606,9 +607,9 @@ export const faq = [
     title: 'Planning',
     items: [
       ['Can the agent plan for me?', 'No. It asks, finds the facts and recommends; you decide. No skill hands the design to a planning agent.'],
-      ['Does every feature need a demo?', 'A feature, yes: that is the rule. The exception is when the only open question is how to build it. A bug, a small adjustment and tech debt go straight into the build. See [[demo]].'],
-      ['What is the difference between a demo and a prototype?', 'A demo is the feature working, used by a real user, to prove its value. A prototype is smaller: throwaway code that answers one design question in the middle of the grill. See [[prototype]].'],
-      ['Does the demo go to production?', 'It is the first choice: behind a feature flag, for selected users, with explicit approval, protected data and rollback. When that is not possible it runs in development, and outside the codebase only as a last resort. General release waits for hardening. The tech lead decides what is reused and what is rewritten.'],
+      ['Does every feature need a prototype?', 'A feature, yes: that is the rule. The exception is when the only open question is how to build it. A bug, a small adjustment and tech debt go straight into the build. See [[prototype]].'],
+      ['What is the difference between a quick spike and a Phase 1 prototype?', 'A quick spike answers one focused design question during a grill — a rule, screen variations, or an event flow. A Phase 1 prototype is the ultra-realistic, clickable flow of the whole feature, validated by a real user to close gate G3. Both live in the same [[prototype]] skill.'],
+      ['Does the prototype go to production?', 'No. It is 100% disposable and stays outside production code, so it never dirties the codebase or forces patching. In Phase 2 (hardening), the validated prototype serves as a living reference to build the clean v1 once. The only narrow exception is when the core risk is real production data, latency, or AI behavior — then it runs behind a feature flag with explicit approval, a restricted audience, protected data, and rollback.'],
       ['Where does the spec live?', 'On the parent issue in the tracker, never in a local folder. The product part goes in the description; the technical refinement goes in a comment.'],
       ['What is a vertical slice?', 'One behavior working from end to end, crossing every layer and every repository it needs, that can be demonstrated on its own. See [[to-tickets]].'],
     ],
@@ -629,7 +630,7 @@ export const faq = [
       ['What does the reviewer change in my code?', 'What has one right answer, without changing behavior or a public contract, and only inside the diff. That includes a local departure from the program design. The fixes go in as commits separate from yours. The rest becomes "needs a decision."'],
       ['The bot gave a low score. Now what?', 'The score is the worst of six dimensions, so one weak dimension pulls the rest down. [[babysit-pr]] triages finding by finding: it fixes what is valid and rejects a false positive in writing. The bot is advisory; it does not block the merge.'],
       ['Who merges?', 'Always a person.'],
-      ['What is a one-way door?', 'A change where reverting the code does not undo the effect: a migration that deletes data, an email already sent, a charge already made, an event another service already consumed. The PR declares it under merge danger. See [[open-pr]].'],
+      ['What is a one-way door?', 'A change where reverting the code does not undo the effect (a destructive migration, an email already sent, a charge already made, an event already consumed) or a PR touching CI, hooks, skills, lint/test rules, or security/auth boundaries (a PR cannot weaken its own judge). The PR declares it under merge danger. See [[open-pr]].'],
       ['What is the retro for?', 'So the same comment is not written twice. It proposes where to put the rule: in a check, if a machine can verify it, or in the Standards, if it takes judgment. It also notes how long the human review took and how many rounds of changes it asked for. See [[retro]].'],
     ],
   },

@@ -28,6 +28,8 @@ export const LEGACY_REDIRECTS = [
   { source: '/mapa', destination: '/pt/mapa' },
   { source: '/guia/:path*', destination: '/pt/guia/:path*' },
   { source: '/referencia/:path*', destination: '/pt/referencia/:path*' },
+  { source: '/skills/demo', destination: '/skills/prototype' },
+  { source: '/pt/skills/demo', destination: '/pt/skills/prototype' },
 ];
 
 /** When true, repository links point directly to GitHub. With false, links show "soon" and repository actions are hidden. */

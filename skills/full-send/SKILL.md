@@ -1,6 +1,6 @@
 ---
 name: full-send
-description: "Use when the person says 'full send'. The agent takes the work from where it stands to a merged pull request without the person watching, and merges by itself only a two-way door."
+description: "Use when the person says 'full send'. The agent takes the work from where it stands to a merged pull request without the person watching, and merges by itself only a verified two-way door that cannot weaken its own judge."
 license: MIT
 ---
 
@@ -29,7 +29,7 @@ Rules about how to test still hold: the right command, fixture or check. The per
 3. **Get feedback** with `sol-loop`.
 4. **Open the pull request** with `open-pr`, after rebasing on the latest default branch. It declares the Merge danger: the Door and the Blast radius. Add one short line saying how you proved the change.
 5. **Follow the pull request** with `babysit-pr`. Fix the real findings and the CI failures, and prove each fix before you push it. This request is the explicit authorisation that skill asks for to rebase and to merge.
-6. **Merge** when the merge gate passes. A one-way door stops here instead: follow `full-stop` from its gate and hand the pull request over unmerged.
+6. **Merge** when the merge gate passes. A one-way door — including any PR that touches CI workflows, guard hooks, skills or agent rules, lint/test configuration, security/auth boundaries, or destructive database migrations — stops here instead: follow `full-stop` from its gate and hand the pull request over unmerged.
 7. **Report**: the pull request link, the merge commit, your proof, and each decision you made for the person.
 
 Stay active from step 1 to step 7. If you end your turn while checks or bots are pending, the work stops, because nobody will prompt you again. Wait with the watcher `babysit-pr` uses, so something wakes you when the pull request changes; in T3 Code that is `watch_pull_request`. If you stop before the merge, call `unwatch_pull_request` first.
@@ -50,6 +50,7 @@ When you find no way to prove a change, you do not have full confidence: ask the
 All of these hold on the latest commit:
 
 - The Merge danger of the pull request declares a **two-way door**. A one-way door, or a doubt between the two, never merges here (ADR 0008).
+- **A PR cannot weaken its own judge.** Any diff touching **CI workflows, guard hooks, skills or agent rules, lint or test configuration, security or auth boundaries, or destructive database migrations** is deterministically a one-way door (high-risk human gate): `full-send` never auto-merges it and always stops at `full-stop` for human review and merge (ADR 0018).
 - Your proof covers every change in the diff.
 - The required checks are green.
 - The automated review bots have finished, and every finding is resolved or dismissed with a written reason.

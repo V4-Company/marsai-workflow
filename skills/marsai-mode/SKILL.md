@@ -30,11 +30,11 @@ Recommend one path, with its reason in one sentence, and stop there: the work st
 | A new behaviour whose value nobody has proven yet | Feature: both phases | The problem and the intent, gates G0 and G1 |
 | The value is decided and the only open question is how to build it | Hardening | `to-spec` |
 | A bug, a small adjustment, tech debt, a refactor or a measured slowdown, with the expected result already known | Fast track | `implement` |
-| An issue that already went through part of the flow | Where it left off | The first step it still lacks: a demo with its verdict goes to `to-spec`, a technical refinement without slices to `to-tickets`, slices to `implement-spec`, one slice or a small issue with acceptance criteria to `implement`, and a decision map to `wayfinder` |
+| An issue that already went through part of the flow | Where it left off | The first step it still lacks: a prototype with its verdict goes to `to-spec`, a technical refinement without slices to `to-tickets`, slices to `implement-spec`, one slice or a small issue with acceptance criteria to `implement`, and a decision map to `wayfinder` |
 | An open pull request | Follow-up | `babysit-pr` |
 | A question about the code, or about how a delivery is going | Answer | No skill: see "Answers" below |
 
-When you are unsure whether it is the fast track or a feature, one question settles it: **would we know the change is right by reading the code and running the tests, or only when a user uses it?** If only a user can tell, the work needs a demo. A change that alters what a user sees or does in a way nobody has tried, or that needs a product decision nobody has made, is a feature. A change to one behaviour, with no design decision open, is the fast track.
+When you are unsure whether it is the fast track or a feature, one question settles it: **would we know the change is right by reading the code and running the tests, or only when a user uses it?** If only a user can tell, the work needs a prototype. A change that alters what a user sees or does in a way nobody has tried, or that needs a product decision nobody has made, is a feature. A change to one behaviour, with no design decision open, is the fast track.
 
 Ask only what decides the path. A question about the problem, the intent or the design belongs to the step that owns it.
 
@@ -51,11 +51,11 @@ Problem: who is affected, the evidence and the impact          the person, on th
 STOP G0  Is the problem accepted?
 Intent: problem, expected result, how success is measured, what is out of scope   the person, on the issue
 STOP G1  Is the intent approved?
-Grill: the hypotheses the demo will test and who will use it   grill-with-docs
-STOP G2  Ready for the demo?
-Demo in the hands of a real user                               demo
-STOP G3  Does the demo fulfill the intent?
-Spec: the v1, the technical refinement and the program design  to-spec
+Grill: the hypotheses the prototype will test and who will use it   grill-with-docs
+STOP G2  Ready for the prototype?
+Ultra-realistic prototype in the hands of a real user               prototype
+STOP G3  Does the prototype fulfill the intent?
+Spec: the clean v1, the technical refinement and the program design to-spec
 STOP G4  Is the technical plan approved?
 Slices in the tracker                                          to-tickets
 Implementation, checks and review, slice by slice              implement-spec
@@ -68,9 +68,9 @@ STOP G6  Delivered for real?
 Retro                                                          retro
 ```
 
-A grill that outgrows one conversation adds `wayfinder` before G2, and a design question that only seeing it work can settle adds `prototype` inside the grill. At G3, "another round" or "back to the grill" sends the list back to that step, and "drop the idea" ends it.
+A grill that outgrows one conversation adds `wayfinder` before G2, and a single design question that only seeing it work can settle runs a quick `prototype` spike inside the grill. At G3, "another round" or "back to the grill" sends the list back to that step, and "drop the idea" ends it.
 
-**Hardening**: the feature checklist, with `skip: G2, the demo and G3. The value is decided and the only open question is how to build it` in place of those three lines. When the decisions came from a call or a document, tick the problem, the intent and the grill from it; `to-spec` asks the grill only for what it left open.
+**Hardening**: the feature checklist, with `skip: G2, the prototype and G3. The value is decided and the only open question is how to build it` in place of those three lines. When the decisions came from a call or a document, tick the problem, the intent and the grill from it; `to-spec` asks the grill only for what it left open.
 
 **Fast track**
 
@@ -85,7 +85,7 @@ STOP     Merge, by a person
 Production
 STOP G6  Delivered for real?
 Retro                                                          retro
-skip: G0 to G4, with the intent, grill, demo, spec and slices. <why this work is the fast track>
+skip: G0 to G4, with the intent, grill, prototype, spec and slices. <why this work is the fast track>
 ```
 
 A refactor or tech debt has nothing to reproduce: that line becomes `skip: <reason>`.

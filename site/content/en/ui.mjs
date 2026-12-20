@@ -21,7 +21,7 @@ export const ui = {
       notFound: 'Page not found',
     },
     descriptions: {
-      home: 'The development workflow V4 Company uses with AI agents: skills, agents and gates, from idea to production. Demo first, hardening after.',
+      home: 'The development workflow V4 Company uses with AI agents: skills, agents and gates, from idea to production. Prototype first, v1 after.',
       map: 'The interactive map of the flow: two phases, seven gates, and the path each kind of change takes.',
       manifesto: 'Writing code got cheap. Deciding what to build and making sure it is good did not. Ten principles, with examples, of how V4 builds with AI.',
       skills: 'What each MarsAI skill and agent does, when to use it, and the text the agent reads.',
@@ -64,7 +64,7 @@ export const ui = {
   map: {
     eyebrow: "V4's development workflow",
     title: 'One step reveals the next.',
-    lead: 'The complete path goes through every step, and you can walk all of it. At two decision points the work takes a shortcut: a small task goes straight to implementation, and when the only open question is how to build it, the demo is skipped. The seven gates sit where a person decides.',
+    lead: 'The complete path goes through every step, and you can walk all of it. At two decision points the work takes a shortcut: a small task goes straight to implementation, and when the only open question is how to build it, the prototype is skipped. The seven gates sit where a person decides.',
     full: 'Show the whole map', stepwise: 'Back to step by step',
     play: '▶ Play', pause: '❚❚ Pause', hint: 'Click any step, or use ← →',
     stepOf: 'Step {n} of {total}', offPath: 'Off this path',
@@ -77,7 +77,7 @@ export const ui = {
       example: ['One example, start to finish', 'The same change going through every step, with what each one produces.', 'See the example →'],
       decide: ['Who decides what', 'At each step, what stays with the person and what the agent does alone.', 'See the split →'],
       brakes: ['The brakes', 'Five brakes, from the cheapest to the most expensive. Each one catches what the one before let through.', 'See the brakes →'],
-      manifesto: ['Why the demo comes before hardening', 'The manifesto explains the thesis behind the flow.', 'Read the manifesto →'],
+      manifesto: ['Why prototype before v1', 'The manifesto explains the thesis behind the flow.', 'Read the manifesto →'],
     },
     simulation: 'The map is a simulation for learning the flow. It does not run work or track your pull requests.',
   },
@@ -116,7 +116,7 @@ export const ui = {
       stopsLead: 'From the spec on, the agent runs alone. It stops in three cases, and it stops that slice, not the whole job.',
       stops: ['A design decision is missing that the spec did not make.', 'The checks do not go green after an honest attempt to fix them.', 'The work would have to step outside the agreed contract, scope or program design.'],
       neverTitle: 'What is never the agent’s',
-      never: ['The merge. It is always a person’s.', 'The verdict on the demo.', 'Approving what the [[retro]] proposes.', 'Changing behavior, contracts, schemas or events during the review.', 'Rebasing or closing a pull request without explicit permission.'],
+      never: ['The merge. It is always a person’s.', 'The verdict on the prototype.', 'Approving what the [[retro]] proposes.', 'Changing behavior, contracts, schemas or events during the review.', 'Rebasing or closing a pull request without explicit permission.'],
     },
     brakes: {
       eyebrow: 'from the cheapest to the most expensive', title: 'The brakes',
@@ -139,7 +139,7 @@ export const ui = {
     danger: {
       twoWay: 'Two-way door', twoWayText: 'Reverting the merge restores the previous state, with no loss. This is the case for most pull requests.',
       oneWay: 'One-way door', oneWayText: 'Reverting the code does not undo the effect.',
-      oneWayItems: ['A migration that deletes or transforms data', 'An email already sent, or a charge already made', 'An event another service already consumed', 'A contract a client now depends on'],
+      oneWayItems: ['A migration that deletes or transforms data', 'An email already sent, or a charge already made', 'An event another service already consumed', 'A contract a client now depends on', 'Changes to CI, hooks, skills, or lint/test rules (a PR cannot weaken its own judge)'],
       radius: 'Blast radius: what else can break if it goes wrong', scale: ['local', 'service', 'across services', 'customer'],
     },
   },

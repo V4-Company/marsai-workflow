@@ -27,7 +27,7 @@ export const map = {
   rowY: [60, 164, 326, 406, 524, 604, 722],
   phases: [
     { label: 'Fase 1 · Planejamento', mode: 'liberdade total', rows: [0, 1], tone: 'plan' },
-    { label: 'Fase 2 · Hardening', mode: 'qualidade máxima', rows: [2, 6], tone: 'hard', labelX: 170 },
+    { label: 'Fase 2 · Hardening (v1)', mode: 'qualidade máxima', rows: [2, 6], tone: 'hard', labelX: 170 },
   ],
   nodes: [
     { id: 'comecar', label: 'Começar', kind: 'pessoa', col: 0, row: 0, skill: 'marsai-mode', tag: 'marsai-mode' },
@@ -37,9 +37,9 @@ export const map = {
     { id: 'grill', label: 'Grill', kind: 'pessoa', col: 3, row: 0, skill: 'grill-with-docs' },
     { id: 'wayfinder', label: 'Wayfinder', kind: 'pessoa', col: 3, row: 1, skill: 'wayfinder', optional: true, tag: 'mapa de decisões' },
     { id: 'd-how', label: 'Só falta o como?', kind: 'routing', col: 4, row: 0 },
-    { id: 'demo', label: 'Demo', kind: 'agente', col: 4, row: 1, skill: 'demo', person: true },
+    { id: 'demo', label: 'Protótipo', kind: 'agente', col: 4, row: 1, skill: 'prototype', person: true },
 
-    { id: 'spec', label: 'Spec', kind: 'agente', col: 0, row: 2, skill: 'to-spec', tag: 'corte da v1 · plano' },
+    { id: 'spec', label: 'Spec', kind: 'agente', col: 0, row: 2, skill: 'to-spec', tag: 'spec e lançamento da v1' },
     { id: 'tickets', label: 'Tickets', kind: 'agente', col: 1, row: 2, skill: 'to-tickets', person: true },
     { id: 'implement-spec', label: 'implement-spec', kind: 'agente', col: 2, row: 2, skill: 'implement-spec' },
     { id: 'implement', label: 'implement', kind: 'agente', col: 2, row: 3, skill: 'implement', tag: 'fast track' },
@@ -107,12 +107,12 @@ export const map = {
 
     // The shortcuts: the "yes" of each routing decision.
     { from: 'd-small', to: 'implement', route: 'rail', shortcut: 'small', label: 'sim', labelSegment: 0, labelAt: 0.1, note: 'tarefa pequena: direto para implementar', noteSegment: 2 },
-    { from: 'd-how', to: 'spec', side: 'right', via: [[958, 82], [958, 276], [142, 276]], toDx: 30, shortcut: 'how', label: 'sim', labelSegment: 0, note: 'só falta o como: direto para a spec, sem demo', noteSegment: 2, noteAt: 0.3 },
+    { from: 'd-how', to: 'spec', side: 'right', via: [[958, 82], [958, 276], [142, 276]], toDx: 30, shortcut: 'how', label: 'sim', labelSegment: 0, note: 'só falta o como: direto para a spec, sem protótipo', noteSegment: 2, noteAt: 0.3 },
 
     // The way back from a gate. Drawn only while the journey uses it.
     { from: 'g1', to: 'intent', route: 'under', depth: 14, jump: true, label: 'ajustar' },
     { from: 'g2', to: 'grill', side: 'left', via: [[700, 134]], toSide: 'bottom', toDx: 30, jump: true, label: 'dúvida' },
-    { from: 'g3', to: 'demo', route: 'vhv', midY: 238, jump: true, label: 'ajustar demo' },
+    { from: 'g3', to: 'demo', route: 'vhv', midY: 238, jump: true, label: 'ajustar protótipo' },
     { from: 'g3', to: 'grill', route: 'vhv', midY: 140, toDx: -30, jump: true, label: 'repensar', labelSegment: 0 },
     { from: 'g4', to: 'spec', route: 'under', depth: 14, jump: true, label: 'refazer' },
     { from: 'g5', to: 'babysit', route: 'v', jump: true, label: 'corrigir' },
@@ -127,7 +127,7 @@ export const map = {
       line: 'Bug, ajuste pequeno ou débito técnico: um comportamento só, com escopo claro e nenhuma decisão de desenho em aberto.',
       points: [
         'Sim: o dev pega o problema e vai direto para a [[implement]], com implementador, checks e review. Bug começa por um teste que o reproduz.',
-        'Não: é uma feature. Ela segue pelo caminho completo, com intent, grill e demo.',
+        'Não: é uma feature. Ela segue pelo caminho completo, com intent, grill e protótipo ultra-realista.',
       ],
       choices: {
         options: [
@@ -138,15 +138,15 @@ export const map = {
     },
     'd-how': {
       title: 'Só falta decidir como construir?',
-      line: 'A demo existe para provar valor. Quando o valor já está claro e as decisões estão tomadas, ela não acrescenta nada.',
+      line: 'O protótipo existe para provar valor. Quando o valor já está claro e as decisões estão tomadas, ele não acrescenta nada.',
       points: [
-        'Sim: pule a demo e vá para a [[to-spec]], que escreve o plano técnico.',
-        'Não: ainda há dúvida de valor. Construa a demo e coloque na mão de um usuário.',
+        'Sim: pule o protótipo e vá para a [[to-spec]], que escreve o plano técnico da v1.',
+        'Não: ainda há dúvida de valor. Construa o protótipo ultra-realista e coloque na mão de um usuário.',
       ],
       choices: {
         options: [
-          { label: 'Não: provar o valor numa demo', goto: 'g2' },
-          { label: 'Sim: direto para a spec, sem demo', goto: 'spec', path: 'how' },
+          { label: 'Não: provar o valor num protótipo', goto: 'g2' },
+          { label: 'Sim: direto para a spec, sem protótipo', goto: 'spec', path: 'how' },
         ],
       },
     },
@@ -195,9 +195,9 @@ export const map = {
       line: 'PM, dev e agente desafiam o plano. O agente faz as perguntas difíceis.',
       points: [
         'Ele pergunta, busca os fatos no código e recomenda. Quem decide é você.',
-        'Fecha as regras de negócio, lista as hipóteses que a demo vai testar e define quem vai usar a demo.',
+        'Fecha as regras de negócio, lista as hipóteses que o protótipo vai testar e define quem vai usar o protótipo.',
         'Termo resolvido entra no glossário na hora. Decisão difícil de desfazer vira ADR.',
-        'Uma pergunta de desenho que só se resolve vendo funcionar vai para um [[prototype|protótipo]], em outro agente.',
+        'Uma pergunta de desenho que só se resolve vendo funcionar vai para um [[prototype|protótipo rápido]], em outro agente.',
       ],
       records: ['Resumo do grill', 'CONTEXT.md', 'docs/adr/'],
       links: ['grill-with-docs', 'prototype'],
@@ -214,30 +214,31 @@ export const map = {
       points: [
         'Registra no tracker um destino, as decisões tomadas e o que ainda não dá para especificar.',
         'Cada filha é uma pergunta a resolver, com os bloqueios entre elas. Não é uma fatia de implementação.',
-        'Retome uma pergunta desbloqueada por sessão. Com o caminho claro, o grill fecha e a demo começa.',
+        'Retome uma pergunta desbloqueada por sessão. Com o caminho claro, o grill fecha e o protótipo começa.',
       ],
       person: 'Você decide o destino e as escolhas de desenho. O agente investiga e mantém o mapa.',
       records: ['Mapa de decisões', 'Perguntas e bloqueios'],
     },
     demo: {
-      line: 'Uma v1 que funciona, dentro da codebase sempre que der. Feia por dentro, real por fora.',
+      title: 'Protótipo ultra-realista',
+      line: 'Descartável e clicável fora do código de produção, com dados realistas. Parece real por fora, sem sujeira na codebase.',
       points: [
-        'De meio dia a dois dias. Passou disso? Quebre o problema.',
-        'Onde roda, por ordem de preferência: produção atrás de feature flag, para usuários selecionados; dev, com o usuário usando; fora da codebase, como último recurso, sem reaproveitar nada do código dela. Dentro da codebase, fica numa branch `demo/<nome>`.',
-        'Sem foco em arquitetura: os Standards e o review ficam para o hardening.',
-        'Um experimento em produção precisa da aprovação explícita de quem responde pela área, da flag desligada para todos os outros, de público restrito, dados protegidos, checks de segurança e rollback. Escritas em produção precisam de aprovação explícita. O hardening completo vem antes da liberação geral.',
-        'O veredito leva ao hardening, volta ao grill para outra demo ou descarta a ideia.',
+        'De minutos a horas (até um par de dias para fluxos maiores). Passou disso? Quebre em hipóteses menores.',
+        'Roda fora do código de produção, numa pasta isolada ou branch descartável `prototype/<nome>` — nunca vai para a `main`.',
+        'Sem foco em arquitetura: os Standards, os testes e o review entram no hardening, quando a v1 limpa é construída uma única vez.',
+        'Exceção estreita: só quando o risco central é dado real de produção, latência ou comportamento de IA roda um experimento atrás de feature flag, com aprovação explícita, público restrito, dados protegidos, checks de segurança e rollback.',
+        'O veredito leva ao hardening (construção da v1 limpa), pede ajustes no protótipo, volta ao grill ou descarta a ideia.',
       ],
-      person: 'Um usuário real usa a demo, não só vê. O veredito é seu.',
-      records: ['Demo rodando (branch e link)', 'Vídeo ou GIF', 'Feedback e decisão'],
+      person: 'Um usuário real usa o protótipo, não só vê. O veredito é seu.',
+      records: ['Protótipo rodando (link ou branch `prototype/<nome>`)', 'Vídeo ou GIF', 'Feedback e decisão'],
     },
     spec: {
-      title: 'Corte e plano técnico',
-      line: 'A demo provou valor. Agora corte a v1 e planeje.',
+      title: 'Spec e lançamento da v1',
+      line: 'O protótipo provou valor. Use-o como referência viva e construa a v1 limpa uma vez.',
       points: [
-        'A v1 é menor que a demo.',
-        'Para cada parte: reaproveitar o que a demo fez ou reescrever do zero. Depois de uma demo fora da codebase, tudo é reescrito.',
-        'Arquitetura, modelo de dados e segurança definidos, com evidência do código atual.',
+        'O protótipo descartável serve como referência viva de comportamento — nunca como código sujo para remendar em produção.',
+        'Define o corte de escopo da v1 (o que entra agora e o que fica fora) e constrói a v1 limpa uma única vez no código real.',
+        'Arquitetura, modelo de dados e segurança definidos, com evidência do código atual e riscos de integração explicitados.',
         'O plano desce até o desenho do programa: as peças novas com seus tipos e assinaturas, onde elas se ligam ao código existente e onde cada teste entra. Ele também lista as fatias e a ordem delas.',
         'Sai com um nível de risco, que define quanta atenção a PR vai pedir.',
         'É aprovado numa sessão de refinamento de até 30 minutos, com o TL, o PM e o dev responsável. O TL decide, e a sessão define quem lê as PRs.',
@@ -271,7 +272,7 @@ export const map = {
       points: [
         'É o mesmo caminho de implementador, checks e review, para uma coisa só.',
         'Bug começa por um teste que reproduz o bug.',
-        'Se a única dúvida é como fazer, não precisa de demo.',
+        'Se a única dúvida é como fazer, não precisa de protótipo.',
       ],
     },
     implementador: {
@@ -406,23 +407,23 @@ export const map = {
       exits: [{ tone: 'yes', label: 'Sim: grill with docs', goto: 'grill' }, { tone: 'adjust', label: 'Ajustar: reescreva o intent', goto: 'intent' }],
     },
     g2: {
-      question: 'Pronto para a demo?',
+      question: 'Pronto para o protótipo?',
       who: 'Dev dono da frente, com o PM',
-      done: ['Nenhuma dúvida aberta trava a demo', 'As regras de negócio estão fechadas', 'As hipóteses estão listadas', 'Está definido o que é sucesso'],
+      done: ['Nenhuma dúvida aberta trava o protótipo', 'As regras de negócio estão fechadas', 'As hipóteses estão listadas', 'Está definido o que é sucesso'],
       out: ['Resumo do grill', 'CONTEXT.md e ADRs atualizados'],
-      exits: [{ tone: 'yes', label: 'Sim: construa a demo', goto: 'demo' }, { tone: 'adjust', label: 'Dúvida aberta: volte ao grill', goto: 'grill' }],
+      exits: [{ tone: 'yes', label: 'Sim: construa o protótipo', goto: 'demo' }, { tone: 'adjust', label: 'Dúvida aberta: volte ao grill', goto: 'grill' }],
     },
     g3: {
-      question: 'A demo resolve o intent?',
+      question: 'O protótipo resolve o intent?',
       who: 'PM e stakeholder, juntos, com base no uso real',
-      done: ['A issue registra onde a demo rodou e por que uma opção mais alta não foi possível', 'Um usuário real usou, não só viu', 'O feedback está registrado', 'A decisão está tomada'],
-      out: ['Demo rodando (branch e link)', 'Vídeo ou GIF', 'Feedback e decisão'],
-      exits: [{ tone: 'yes', label: 'Sim: hardening', goto: 'spec' }, { tone: 'adjust', label: 'Ajustar: nova demo', goto: 'demo' }, { tone: 'adjust', label: 'Repensar: volte ao grill, depois outra demo', goto: 'grill' }, { tone: 'no', label: 'Não: descarte a ideia e registre o motivo' }],
+      done: ['A issue registra o protótipo descartável (ou o motivo da exceção estreita atrás de flag)', 'Um usuário real usou, não só viu', 'O feedback está registrado', 'A decisão está tomada'],
+      out: ['Protótipo rodando (link ou branch `prototype/<nome>`)', 'Vídeo ou GIF', 'Feedback e decisão'],
+      exits: [{ tone: 'yes', label: 'Sim: construir a v1', goto: 'spec' }, { tone: 'adjust', label: 'Ajustar protótipo', goto: 'demo' }, { tone: 'adjust', label: 'Repensar: volte ao grill, depois outro protótipo', goto: 'grill' }, { tone: 'no', label: 'Não: descarte a ideia e registre o motivo' }],
     },
     g4: {
       question: 'Plano técnico aprovado?',
       who: 'O TL decide, com o PM e o dev responsável, numa sessão de até 30 minutos',
-      done: ['O escopo da v1 está cortado', 'Decisão: reaproveitar ou reescrever', 'Arquitetura e modelo de dados definidos', 'Desenho do programa definido: as peças novas, onde elas se ligam e onde cada teste entra', 'Segurança definida', 'Definido como medir o resultado em produção', 'Nível de risco definido', 'As fatias e a ordem delas estão combinadas', 'Está definido quem lê as PRs'],
+      done: ['O escopo da v1 está cortado', 'Protótipo validado como referência viva para construir a v1 limpa uma vez', 'Arquitetura e modelo de dados definidos', 'Desenho do programa definido: as peças novas, onde elas se ligam e onde cada teste entra', 'Segurança definida', 'Definido como medir o resultado em produção', 'Nível de risco definido', 'As fatias e a ordem delas estão combinadas', 'Está definido quem lê as PRs'],
       out: ['Escopo da v1', 'Plano técnico', 'Nível de risco', 'Registro da sessão'],
       exits: [{ tone: 'yes', label: 'Sim: build', goto: 'tickets' }, { tone: 'adjust', label: 'Refazer: novo plano', goto: 'spec' }],
     },
@@ -445,19 +446,19 @@ export const map = {
     {
       id: 'feature',
       label: 'Caminho completo',
-      say: 'Uma feature passa por todas as etapas: primeiro a demo, depois o hardening. Sete gates no caminho.',
+      say: 'Uma feature passa por todas as etapas: primeiro o protótipo ultra-realista, depois o hardening (lançamento da v1 limpa). Sete gates no caminho.',
       path: ['comecar', 'problema', 'd-small', 'g0', 'intent', 'g1', 'grill', 'd-how', 'g2', 'demo', 'g3', 'spec', 'g4', 'tickets', 'implement-spec', 'implementador', 'checks', 'review', 'pr', 'ci', 'hermes', 'humano', 'g5', 'merge', 'producao', 'g6', 'retro'],
     },
     {
       id: 'large',
       label: 'O grill ficou grande',
-      say: 'As perguntas não cabem numa conversa: um mapa de decisões organiza tudo antes da demo.',
+      say: 'As perguntas não cabem numa conversa: um mapa de decisões organiza tudo antes do protótipo.',
       path: ['comecar', 'problema', 'd-small', 'g0', 'intent', 'g1', 'grill', 'wayfinder', 'grill', 'd-how', 'g2', 'demo', 'g3', 'spec', 'g4', 'tickets', 'implement-spec', 'implementador', 'checks', 'review', 'pr', 'ci', 'hermes', 'humano', 'g5', 'merge', 'producao', 'g6', 'retro'],
     },
     {
       id: 'how',
       label: 'Só falta o como',
-      say: 'O valor já está claro e a dúvida é só como construir: sem demo, direto para a spec.',
+      say: 'O valor já está claro e a dúvida é só como construir: sem protótipo, direto para a spec.',
       path: ['comecar', 'problema', 'd-small', 'g0', 'intent', 'g1', 'grill', 'd-how', 'spec', 'g4', 'tickets', 'implement-spec', 'implementador', 'checks', 'review', 'pr', 'ci', 'hermes', 'humano', 'g5', 'merge', 'producao', 'g6', 'retro'],
     },
     {
@@ -501,8 +502,8 @@ export const botDimensions = [
 export const decisionPoints = [
   ['Problema e intent', 'O que resolver, para quem, e como medir', 'O agente lê o card, quando já existe um, e pergunta só o que falta'],
   ['Grill', 'Todas as decisões de desenho', 'O agente pergunta, traz os fatos e recomenda'],
-  ['Demo', 'Onde a demo roda, e se ela resolve o intent, com base no uso real', 'O agente constrói a demo e prepara o roteiro'],
-  ['Spec', 'O corte da v1, o que reaproveitar e o nível de risco. O TL aprova o plano na sessão de refinamento', 'O agente lê o código, escreve o plano até o desenho do programa e prepara a sessão'],
+  ['Protótipo', 'Se o protótipo ultra-realista resolve o intent (e se cabe a exceção atrás de flag), com base no uso real', 'O agente constrói o protótipo descartável e prepara o roteiro'],
+  ['Spec', 'O corte de escopo da v1 limpa e o nível de risco. O TL aprova o plano na sessão de refinamento', 'O agente usa o protótipo como referência viva, lê o código, escreve o plano até o desenho do programa e prepara a sessão'],
   ['Tickets', 'Se o corte das fatias está certo', 'O agente desenha as fatias e publica'],
   ['Implementar', 'Só o que a spec não decidiu', 'O agente implementa, testa e integra'],
   ['Review', 'O que mudaria comportamento ou contrato, e qualquer mudança no desenho combinado', 'O reviewer corrige o resto, traz de volta ao desenho um desvio local e commita'],
@@ -514,17 +515,17 @@ export const decisionPoints = [
 export const decisions = [
   {
     title: 'Uma porta só conduz o trabalho inteiro, com o caminho numa checklist',
-    body: 'Você diz o que quer numa frase e o agente recomenda o tamanho e o caminho; você confirma. O caminho vira uma checklist com os gates, e o que foi pulado fica com o motivo. Uma pergunta decide se precisa de demo: dá para saber que está certo pelos testes, ou só quando um usuário usar?',
+    body: 'Você diz o que quer numa frase e o agente recomenda o tamanho e o caminho; você confirma. O caminho vira uma checklist com os gates, e o que foi pulado fica com o motivo. Uma pergunta decide se precisa de protótipo: dá para saber que está certo pelos testes, ou só quando um usuário usar?',
     adr: '0017-one-entry-leads-the-whole-work.md',
   },
   {
-    title: 'A demo prefere o uso real atrás de uma flag',
-    body: 'Uma demo vale o que vale a reação do usuário, e essa reação é mais confiável onde a feature vai ser usada de verdade. Por ordem de preferência: produção atrás de feature flag para usuários selecionados, com aprovação, dados protegidos e rollback; dev, com o usuário; fora da codebase, como último recurso. O veredito leva ao hardening, de volta ao grill ou ao descarte da ideia.',
+    title: 'Protótipo ultra-realista fora do código de produção, com exceção estreita atrás de flag',
+    body: 'Na Fase 1, a validação padrão é um protótipo ultra-realista, interativo e 100% descartável fora do código de produção, para um usuário real testar valor, UX e regras sem sujar a codebase. A exceção estreita atrás de feature flag em produção entra só quando o risco central é dado real, latência ou comportamento de IA — com aprovação explícita, público restrito, dados protegidos e rollback. Depois da validação, a Fase 2 constrói a v1 limpa uma vez.',
     adr: '0014-a-demo-prefers-real-use-behind-a-flag.md',
   },
   {
-    title: 'A feature prova o valor numa demo antes do hardening',
-    body: 'Com agentes, construir uma versão que funciona custa horas. Decidir o que construir continua caro. Então a coisa barata responde primeiro a pergunta cara: a demo vai para a mão de um usuário, e só o que ela provou recebe engenharia de verdade.',
+    title: 'A feature prova o valor num protótipo antes da v1 limpa',
+    body: 'Com agentes, construir um protótipo ultra-realista descartável custa horas. Decidir o que construir continua caro. Então a coisa barata responde primeiro a pergunta cara: o protótipo vai para a mão de um usuário real, e só o que provou valor vira a v1 limpa no hardening.',
     adr: '0010-a-feature-proves-its-value-in-a-demo.md',
   },
   {
@@ -538,8 +539,8 @@ export const decisions = [
     adr: '0016-the-code-follows-the-agreed-design.md',
   },
   {
-    title: 'Full send faz merge de uma porta de mão dupla sem leitura humana',
-    body: 'Quando você diz "full send", o agente leva o trabalho sozinho até a PR mergeada: prova a mudança, um modelo de outro provedor revisa e ele acompanha a PR até o CI e os bots terminarem. Ele faz o merge sozinho só de uma porta de mão dupla, com checks verdes e 5 do bot de review; uma porta de mão única para pronta para você, como o "full stop" faz sempre. As skills estão nos extras opcionais.',
+    title: 'Full send faz merge de uma porta de mão dupla sem leitura humana — mas um PR não pode afrouxar o próprio juiz',
+    body: 'Quando você diz "full send", o agente leva o trabalho sozinho até a PR mergeada: prova a mudança, um modelo de outro provedor revisa e ele acompanha a PR até o CI e os bots terminarem. Ele faz o merge sozinho só de uma porta de mão dupla, com checks verdes e aprovação do bot. Qualquer PR que toque em CI, hooks, skills, regras de lint/teste, segurança/auth ou migrations destrutivas é sempre porta de mão única e para no "full stop" para revisão humana: um PR não pode afrouxar o próprio juiz.',
     adr: '0018-full-send-merges-a-two-way-door-alone.md',
   },
   {
@@ -594,7 +595,7 @@ export const faq = [
     title: 'Começando',
     items: [
       ['Por onde eu começo?', 'Chame [[marsai-mode]] com o que você quer numa frase, seja dev ou PM. O agente recomenda o caminho, mostra a checklist e conduz até o fim, parando em cada gate. Um card que já existe no tracker é um começo válido: o agente lê e pergunta só o que falta.'],
-      ['Preciso passar por todas as etapas sempre?', 'Não. Bug, ajuste pequeno e débito técnico vão direto para a [[implement]]. Se a única dúvida é como fazer, vá para a [[to-spec]], sem demo. Issue que já tem spec e fatias vai direto para a [[implement-spec]]. Veja os caminhos no [mapa](@map).'],
+      ['Preciso passar por todas as etapas sempre?', 'Não. Bug, ajuste pequeno e débito técnico vão direto para a [[implement]]. Se a única dúvida é como fazer, vá para a [[to-spec]], sem protótipo. Issue que já tem spec e fatias vai direto para a [[implement-spec]]. Veja os caminhos no [mapa](@map).'],
       ['Como consigo?', 'Rode `npx skills@latest add {{repo}}` no seu projeto, cole o pedido da [página inicial](@home) no seu agente, ou copie a pasta `skills/` direto do repositório. Depois rode `/using-marsai` uma vez para adaptar à sua stack.'],
       ['Funciona fora do Claude Code?', 'Sim. As skills são Markdown padrão e funcionam no Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Windsurf e qualquer outro agente compatível com skills.'],
       ['As skills são chamadas como?', 'Pelo menu `/`, pelo nome: `/to-spec`. Agentes não aparecem no menu: quem os despacha são as skills.'],
@@ -606,9 +607,9 @@ export const faq = [
     title: 'Planejando',
     items: [
       ['O agente pode planejar por mim?', 'Não. Ele pergunta, busca os fatos e recomenda; você decide. Nenhuma skill entrega o desenho a um agente planejador.'],
-      ['Toda feature precisa de demo?', 'Feature, sim: é a regra. Só não precisa quando a única dúvida é como construir. Bug, ajuste pequeno e débito técnico entram direto no build. Veja [[demo]].'],
-      ['Qual a diferença entre demo e protótipo?', 'A demo é a feature funcionando, usada por um usuário real, para provar valor. O protótipo é menor: código descartável que responde uma pergunta de desenho no meio do grill. Veja [[prototype]].'],
-      ['A demo vai para produção?', 'É a primeira opção: atrás de feature flag, para usuários selecionados, com aprovação explícita, dados protegidos e rollback. Quando não dá, ela roda em dev, e fora da codebase só como último recurso. A liberação geral espera o hardening. O TL decide o que reaproveita e o que reescreve.'],
+      ['Toda feature precisa de protótipo?', 'Feature, sim: é a regra. Só não precisa quando a única dúvida é como construir. Bug, ajuste pequeno e débito técnico entram direto no build. Veja [[prototype]].'],
+      ['Qual a diferença entre protótipo rápido e protótipo da Fase 1?', 'O protótipo rápido (spike) responde uma pergunta pontual de desenho no meio do grill — uma regra, variações de tela ou fluxo de eventos. O protótipo da Fase 1 é o fluxo ultra-realista e clicável da feature inteira, validado por um usuário real para fechar o gate G3. Os dois vivem na mesma skill [[prototype]].'],
+      ['O protótipo vai para produção?', 'Não. Ele é 100% descartável e fica fora do código de produção, para não sujar a codebase nem obrigar remendos. Na Fase 2 (hardening), o protótipo validado vira referência viva para construir a v1 limpa uma única vez. A única exceção estreita é quando o risco central é dado real de produção, latência ou comportamento de IA — aí roda atrás de feature flag com aprovação explícita, público restrito, dados protegidos e rollback.'],
       ['Onde fica a spec?', 'Na issue-mãe do tracker, nunca em pasta local. A parte de produto fica na descrição; o refinamento técnico, num comentário.'],
       ['O que é uma fatia vertical?', 'Um comportamento funcionando de ponta a ponta, que atravessa todas as camadas e todos os repositórios necessários e pode ser demonstrado sozinho. Veja [[to-tickets]].'],
     ],
@@ -629,7 +630,7 @@ export const faq = [
       ['O que o reviewer muda no meu código?', 'O que tem uma resposta certa, sem mudar comportamento nem contrato público, e só dentro do diff. Isso inclui um desvio local do desenho do programa. As correções entram em commits separados dos seus. O resto vira "precisa de decisão".'],
       ['O bot deu nota baixa. E agora?', 'A nota é a pior entre seis dimensões, então uma dimensão fraca derruba o resto. A [[babysit-pr]] faz a triagem achado por achado: corrige o que é válido e rejeita falso positivo por escrito. O bot é consultivo, não trava o merge.'],
       ['Quem faz o merge?', 'Sempre uma pessoa.'],
-      ['O que é porta de mão única?', 'É quando reverter o código não desfaz o efeito: migration que apaga dado, e-mail ou cobrança disparados, evento que outro serviço já consumiu. A PR declara isso no perigo do merge. Veja [[open-pr]].'],
+      ['O que é porta de mão única?', 'É quando reverter o código não desfaz o efeito (migration destrutiva, e-mail ou cobrança disparados, evento já consumido) ou quando o PR toca CI, hooks, skills, regras de lint/teste ou limites de segurança/auth (um PR não pode afrouxar o próprio juiz). A PR declara isso no perigo do merge. Veja [[open-pr]].'],
       ['Para que serve a retro?', 'Para o mesmo comentário não ser escrito duas vezes. Ela propõe onde colocar a regra: num check, se uma máquina consegue conferir, ou nos Standards, se é julgamento. Ela também anota quanto tempo a leitura humana levou e quantas rodadas de mudança ela pediu. Veja [[retro]].'],
     ],
   },

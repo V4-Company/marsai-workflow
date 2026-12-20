@@ -13,9 +13,10 @@ The end-to-end flow and the contract come first, before the decisions.
 | `payments` | [one line] | 1st |
 | `billing` | [one line] | 2nd |
 
-### ✂️ V1 cut
-[When a demo came first: which parts of the demo are in the v1 and what stays out. Part by
-part: reused from the demo, or rewritten.]
+### ✂️ V1 scope (from prototype)
+[When a prototype came first: link to the validated prototype as the living behavioral
+reference, what is in the clean v1 and what stays out. If a narrow behind-a-flag experiment
+ran inside the codebase, note what is replaced or kept.]
 
 ### 🔁 End-to-end flow
 [flowchart TB, one subgraph per service. Shows the direction of the data and the

@@ -59,4 +59,4 @@ When a question can only be settled by seeing it work, do not spend this convers
 
 If the tree reveals more questions and dependencies than can be resolved in this conversation, propose `/wayfinder`. Take the decisions made and the open branches to the map in Linear; the person decides whether to open that path. A bug, a small adjustment or tech debt goes straight to `implement`.
 
-For a feature, the summary also lists the hypotheses the demo will test, who will use it and what counts as success. With the summary confirmed, the next step is `/demo`. When the only open question is how to build it, the next step is `/to-spec`, in the same conversation.
+For a feature, the summary also lists the hypotheses the prototype will test, who will use it and what counts as success. With the summary confirmed, the next step is `/prototype`. When the only open question is how to build it, the next step is `/to-spec`, in the same conversation.

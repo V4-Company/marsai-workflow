@@ -4,7 +4,7 @@ These instructions are written for a coding agent. A person pasted a prompt that
 
 ## What you are installing
 
-MarsAI is an open-source development workflow (Apache 2.0) built by V4 Company for working with AI coding agents: skills, subagents and gates that take a change from the problem to production — demo first, hardening after.
+MarsAI is an open-source development workflow (Apache 2.0) built by V4 Company for working with AI coding agents: skills, subagents and gates that take a change from the problem to production — prototype first, clean v1 after.
 
 Source: https://github.com/{{repo}}
 
@@ -39,7 +39,7 @@ On first use, `/using-marsai` runs a brief interview about their role, stack, is
 After the first setup, tell the person in a few lines, in their language:
 
 - Start any task with `/marsai-mode <what you want in one sentence>` — it reads what already exists, recommends the right path (Feature, Hardening or Fast track), puts it on a visible checklist and stops at every human gate.
-- Or call any individual skill directly from the `/` menu (e.g. `/grill-with-docs`, `/demo`, `/to-spec`, `/implement`, `/branch-review`, `/open-pr`, `/git-commit`, `/retro`).
+- Or call any individual skill directly from the `/` menu (e.g. `/grill-with-docs`, `/prototype`, `/to-spec`, `/implement`, `/branch-review`, `/open-pr`, `/git-commit`, `/retro`).
 - To update later, run `npx skills@latest add {{repo}}` again (or pull from GitHub if cloned).
 
 Point them to two pages (use `/pt/…` when they write in Portuguese):

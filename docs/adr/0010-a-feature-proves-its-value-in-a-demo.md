@@ -2,37 +2,37 @@
 status: superseded
 date: 2026-10-08
 deciders: [Guilherme Lippert]
-superseded_by: ADR-0013
+superseded_by: ADR-0014
 ---
 
-# A feature proves its value in a demo before any hardening
+# A feature proves its value in a prototype before any hardening
 
-The environment restriction below is amended by [ADR 0013](0013-demos-use-the-smallest-safe-environment.md), and the order of preference between environments now follows [ADR 0014](0014-a-demo-prefers-real-use-behind-a-flag.md). The two phases and seven gates remain; explicitly approved, protected production experiments can precede hardening for general release.
+> Updated: `demo` has been unified into `prototype` ([ADR 0014](0014-a-demo-prefers-real-use-behind-a-flag.md)). Phase 1 now proves value with an **ultra-realistic disposable prototype outside production code** (with a narrow behind-a-flag real-data experiment only when the core risk is production data, latency, or AI/algorithm behavior), and Phase 2 (hardening) uses the validated prototype as a living behavioral reference to build the **clean v1 once**. The filename is kept stable for existing links.
 
 ## Decision
 
-A feature goes through two phases. In the first, planning, it becomes a demo: a working first version inside the real codebase, on a demo branch, used by a real user. Only what the demo proved goes to the second phase, hardening, where the v1 is cut, specified, built with tests, reviewed and shipped. The demo itself never reaches production.
+A feature goes through two phases. In the first, planning, it proves its value with a real user before any production engineering. Only what the prototype proved moves to the second phase, hardening, where the clean v1 is specified, built with tests, reviewed and shipped.
 
-Seven gates mark the path, each with an owner and a definition of done: problem accepted (G0), intent approved (G1), ready for the demo (G2), the demo fulfills the intent (G3), technical plan approved (G4), pull request ready (G5), delivered for real (G6).
+Seven gates mark the path, each with an owner and a definition of done: problem accepted (G0), intent approved (G1), ready for the prototype (G2), the prototype fulfills the intent (G3), technical plan approved (G4), pull request ready (G5), delivered for real (G6).
 
 ## Context
 
 Previously the flow went from the grill straight to the spec, and `prototype` was an optional detour for a single design question. That put the engineering effort before the proof: the team found out at the end whether the user wanted what was built.
 
-With agents, building a working version takes hours. What stays expensive is deciding what to build and making sure it is good. So the cheap thing is used to answer the expensive question first.
+With agents, building an interactive prototype takes minutes to hours. What stays expensive is deciding what to build and keeping production code clean and maintainable. So the cheap, disposable artifact answers the expensive product question first.
 
 ## Accepted trade-off
 
-Part of the demo is thrown away, and the feature is built twice where the tech lead decides to rewrite. Worth revisiting if demos routinely take more than two days, or if they start reaching production without the cut.
+The Phase 1 prototype is disposable rather than merged directly into production. Building the clean v1 once from a validated behavioral reference avoids the friction and debt of patching dirty experimental code into production.
 
 ## Rejected alternative
 
-Keep the demo optional and let each team decide. The path that skips the proof is the one people take under pressure, which is when the proof matters most.
+Keep Phase 1 validation optional and let each team decide. The path that skips the proof is the one people take under pressure, which is when the proof matters most.
 
 ## How to apply
 
-- `demo` builds the demo after the grill. `to-spec` cuts the v1 from it and records, part by part, what is reused and what is rewritten.
-- The Standards and the review run in hardening, not in the demo. Four rules hold in both: nothing from a demo merges into the main branch, nothing writes to production, customer data stays in a controlled environment, and no secret goes into the code.
-- A bug, a small adjustment and tech debt skip the first phase and enter at `implement`. A feature whose only open question is how to build it also skips the first phase, entering at `to-spec`.
-- `prototype` stays for one design question inside a grill: a rule, a screen, an exchange of events. It is not the demo.
+- `prototype` covers both quick throwaway design spikes during a grill and the ultra-realistic interactive prototype that closes Phase 1 (gate G3). See [ADR 0014](0014-a-demo-prefers-real-use-behind-a-flag.md) for the environment rule and narrow behind-a-flag exception.
+- `to-spec` treats the validated prototype as a living behavioral reference and specifies the clean v1 for hardening.
+- The Standards and the review run in hardening, not in the disposable prototype. Safety boundaries hold in both: disposable prototype code never merges into `main`, production writes happen only in an approved behind-a-flag exception with an agreed rollback, real customer data stays inside controlled environments, and no secret goes into code.
+- A bug, a small adjustment and tech debt skip the first phase and enter at `implement`. A feature whose only open question is how to build it skips Phase 1 validation and enters at `to-spec`.
 - A gate is a person's decision. The automatic checks inside G5 are the Brakes.

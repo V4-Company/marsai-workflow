@@ -12,7 +12,7 @@ Gate G4 is decided in a session of up to 30 minutes with the tech lead, the PM a
 
 The technical refinement goes one level below architecture. Besides the flow, the contracts and the data model, it states the **program design**: the new pieces with their types and signatures, where they plug into the existing code and who calls whom, and where each test hooks in. It also lists the slices and their order. The session names who will read the pull requests.
 
-The intent (G1) and the verdict on the demo (G3) are also decided with everyone in the room. The other gates are decided in writing, on the issue.
+The intent (G1) and the verdict on the prototype (G3) are also decided with everyone in the room. The other gates are decided in writing, on the issue.
 
 ## Context
 

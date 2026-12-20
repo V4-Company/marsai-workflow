@@ -124,7 +124,7 @@ for (const [lang, map] of [['pt', pt], ['en', en]]) {
     choose(map, state, 'grill');
     until(map, state, 'retro');
     const walked = state.path.slice(0, state.step + 1);
-    // The demo is built, adjusted, and built again after the grill is reopened. The intent stays as written.
+    // The prototype is built, adjusted, and built again after the grill is reopened. The intent stays as written.
     assert.equal(walked.filter(step => step === 'demo').length, 3);
     assert.equal(walked.filter(step => step === 'intent').length, 1);
     assert.equal(walked.filter(step => step === 'grill').length, 4);
@@ -144,10 +144,10 @@ for (const [lang, map] of [['pt', pt], ['en', en]]) {
     until(map, state, 'retro');
   });
 
-  test(`${lang}: dropping the idea at the verdict on the demo stops the journey until the person goes back`, () => {
+  test(`${lang}: dropping the idea at the verdict on the prototype stops the journey until the person goes back`, () => {
     const state = fresh(map);
     until(map, state, 'g3');
-    // The verdict goes on to hardening, to another demo or back to the grill; one exit ends the idea.
+    // The verdict goes on to hardening (clean v1), to another prototype round or back to the grill; one exit ends the idea.
     assert.deepEqual(api.mapChoices(map, 'g3').map(o => o.goto), ['spec', 'demo', 'grill', undefined]);
     const drop = api.mapChoices(map, 'g3').findIndex(o => !o.goto);
     assert.ok(drop >= 0);

@@ -5,7 +5,7 @@ export const home = {
   hero: {
     eyebrow: ['V4 COMPANY', 'our way of building with AI'],
     title: ['AI writes the code.', 'You judge.'],
-    lead: 'MarsAI is the development workflow V4 uses with AI agents: skills, agents and gates, from idea to production. Demo first, hardening after.',
+    lead: 'MarsAI is the development workflow V4 uses with AI agents: skills, agents and gates, from idea to production. Prototype first, v1 after.',
     primary: 'I want to try it',
     secondary: 'See the flow',
     note: 'Open source (Apache 2.0). Works with Claude Code, Codex, Cursor, OpenCode and any agent that reads skills.',
@@ -14,8 +14,8 @@ export const home = {
     label: 'HOW AN IDEA GETS SHIPPED',
     items: [
       ['01', 'Plan', 'Problem, intent and grill. You decide; the agent asks.'],
-      ['02', 'Prove', "A demo that works, in a real user's hands."],
-      ['03', 'Harden', 'The v1 cut from the demo, with tests, review and a PR.'],
+      ['02', 'Prove', "An ultra-realistic prototype, in a real user's hands."],
+      ['03', 'Ship v1', 'Hardening: the clean v1 built once, with tests, review and a PR.'],
       ['04', 'Learn', 'In production, what went wrong becomes a rule.'],
     ],
     link: 'Watch this path take shape, step by step',
@@ -44,8 +44,8 @@ export const home = {
     title: 'Two phases. Seven gates.',
     lead: 'In the first phase, total freedom to find out whether the idea is any good. In the second, maximum quality only for what proved its value. At each gate, a person decides whether the work moves on.',
     cards: [
-      { tag: 'Phase 1 · Planning', mode: 'Total freedom', steps: ['Problem', 'Intent', 'Grill', 'Demo'], tone: 'plan' },
-      { tag: 'Phase 2 · Hardening', mode: 'Maximum quality', steps: ['Spec', 'Tickets', 'Build and review', 'PR', 'Production'], tone: 'hard' },
+      { tag: 'Phase 1 · Planning', mode: 'Total freedom', steps: ['Problem', 'Intent', 'Grill', 'Prototype'], tone: 'plan' },
+      { tag: 'Phase 2 · Hardening (v1)', mode: 'Maximum quality', steps: ['v1 spec', 'Tickets', 'Build and review', 'PR', 'Launch'], tone: 'hard' },
     ],
     cta: 'Explore the map',
   },
@@ -64,8 +64,8 @@ export const home = {
     title: 'The size of the change changes the path.',
     items: [
       { scenario: 'bug', title: 'Is it a bug, a small adjustment or tech debt?', text: 'Fast track: implement it directly, with checks and review.' },
-      { scenario: 'feature', title: 'Is it a feature?', text: 'Start with the problem. The demo comes before any engineering.' },
-      { scenario: 'how', title: 'You know the what but need the how?', text: 'No demo: straight to the spec.' },
+      { scenario: 'feature', title: 'Is it a feature?', text: 'Start with the problem. The ultra-realistic prototype comes before any production engineering.' },
+      { scenario: 'how', title: 'You know the what but need the how?', text: 'No prototype: straight to the spec.' },
     ],
     go: 'Explore',
   },
@@ -84,7 +84,7 @@ export const home = {
     text: [
       "The flow builds on [Matt Pocock's skills](https://github.com/mattpocock/skills), adapted under the MIT license. We keep the names to connect this guide to his materials.",
       'The repository began as an adaptation of [Ring](https://github.com/LerianStudio/ring), by Lerian Studio, under the Apache 2.0 license.',
-      'V4 adds the demo before hardening, the gates, the work across repositories and the review that fixes the code.',
+      'V4 adds the ultra-realistic prototype before v1, the gates, the work across repositories and the review that fixes the code.',
     ],
     link: "Get to know Matt's work",
   },
