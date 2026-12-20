@@ -4,7 +4,7 @@ These instructions are written for a coding agent. A person pasted a prompt that
 
 ## What you are installing
 
-MarsAI is an open-source development workflow (Apache 2.0) built by V4 Company for working with AI coding agents: skills, subagents and gates that take a change from the problem to production — prototype first, clean v1 after.
+MarsAI is an open-source development workflow (MIT) built by V4 Company for working with AI coding agents: skills, subagents and gates that take a change from the problem to production — prototype first, clean v1 after.
 
 Source: https://github.com/{{repo}}
 

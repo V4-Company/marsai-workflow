@@ -114,4 +114,4 @@ MarsAI builds on generous open-source work from the community — see [NOTICE](N
 
 ## License
 
-Licensed under the [Apache License, Version 2.0](LICENSE). Copyright 2026 V4 Company.
+Licensed under the [MIT License](LICENSE). Copyright (c) 2026 V4 Company. See [NOTICE](NOTICE) and [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for upstream credits and licenses.

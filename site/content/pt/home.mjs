@@ -8,7 +8,7 @@ export const home = {
     lead: 'O MarsAI é o fluxo de desenvolvimento que a V4 usa com agentes de IA: skills, agentes e gates, da ideia à produção. Primeiro o protótipo, depois a v1.',
     primary: 'Quero testar',
     secondary: 'Ver o fluxo',
-    note: 'Código aberto (Apache 2.0). Funciona no Claude Code, Codex, Cursor, OpenCode e qualquer agente com skills.',
+    note: 'Código aberto (MIT). Funciona no Claude Code, Codex, Cursor, OpenCode e qualquer agente com skills.',
   },
   steps: {
     label: 'COMO UMA IDEIA VIRA ENTREGA',
@@ -73,7 +73,7 @@ export const home = {
     kicker: 'CÓDIGO ABERTO',
     title: 'Use no seu time. Adapte como quiser.',
     text: [
-      'O MarsAI é código aberto sob licença Apache 2.0. Instale as skills direto no seu projeto, adapte às suas regras de código ou faça um fork para o seu time.',
+      'O MarsAI é código aberto sob licença MIT. Instale as skills direto no seu projeto, adapte às suas regras de código ou faça um fork para o seu time.',
       'Linear, Hermes e SonarQube aparecem aqui apenas como exemplos reais de como a V4 usa o fluxo — qualquer time troca pelo seu próprio tracker, CI e bot de review.',
     ],
     actions: { guide: 'Como adaptar ao seu time', issue: 'Abrir uma issue', contribute: 'Contribuir' },
@@ -94,7 +94,7 @@ export const home = {
 export const fork = {
   eyebrow: 'como adaptar o MarsAI ao seu time',
   title: 'Como mudar',
-  lead: 'O MarsAI é um conjunto aberto de skills em Markdown, sob licença Apache 2.0. Instale com `npx skills@latest add {{repo}}`, comece pela entrevista da [[using-marsai]] para conectar o fluxo à sua stack e troque o que for específico da V4 pelas ferramentas do seu time.',
+  lead: 'O MarsAI é um conjunto aberto de skills em Markdown, sob licença MIT. Instale com `npx skills@latest add {{repo}}`, comece pela entrevista da [[using-marsai]] para conectar o fluxo à sua stack e troque o que for específico da V4 pelas ferramentas do seu time.',
   ways: {
     title: 'Onde fica cada peça',
     items: [
@@ -132,6 +132,6 @@ export const fork = {
       'Quer melhorar uma skill ou adicionar um agente para outra stack? Mande uma PR. O guia de contribuição explica como escrever e testar.',
       'Adaptou o fluxo no seu time e algo funcionou melhor? Compartilhe: é assim que o fluxo evolui.',
     ],
-    note: 'O MarsAI é código aberto sob licença Apache 2.0. Use direto, adapte ao seu time ou faça um fork.',
+    note: 'O MarsAI é código aberto sob licença MIT. Use direto, adapte ao seu time ou faça um fork.',
   },
 };

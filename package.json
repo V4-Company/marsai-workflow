@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "description": "MarsAI: open-source AI development workflow. Prototype first, clean v1 after. Skills, agents and 7 human gates for Claude Code, Codex, Cursor and OpenCode.",
-  "license": "Apache-2.0",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/V4-Company/marsai-workflow.git"

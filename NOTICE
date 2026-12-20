@@ -4,9 +4,10 @@ Copyright 2026 V4 Company
 This product includes material adapted from:
 
 - Ring (https://github.com/LerianStudio/ring), by Lerian Studio, licensed
-  under the Apache License, Version 2.0. This workflow started in April
-  2026 as an adaptation of Ring. Most of it has been rewritten since, and
-  what remains is distributed under the same license.
+  under the Apache License, Version 2.0. MarsAI started in April 2026
+  inspired by Ring; the workflow and skills in this public repository have
+  since been rewritten from scratch or adapted from the MIT-licensed sources
+  credited below.
 
 - The skills of Matt Pocock (https://github.com/mattpocock/skills), licensed
   under the MIT License. The flow follows his design and several skills were

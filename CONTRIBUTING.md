@@ -66,4 +66,4 @@ Automated checks validate metadata, hygiene, hooks and the site build, but they 
 - [ ] The PR description states what was tested in practice
 - [ ] Any decision that is hard to undo has an ADR in `docs/adr/`
 
-By contributing you agree that your contribution is licensed under the [Apache License 2.0](LICENSE), like the rest of the repository.
+By contributing you agree that your contribution is licensed under the [MIT License](LICENSE), like the rest of the repository.

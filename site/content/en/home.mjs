@@ -8,7 +8,7 @@ export const home = {
     lead: 'MarsAI is the development workflow V4 uses with AI agents: skills, agents and gates, from idea to production. Prototype first, v1 after.',
     primary: 'I want to try it',
     secondary: 'See the flow',
-    note: 'Open source (Apache 2.0). Works with Claude Code, Codex, Cursor, OpenCode and any agent that reads skills.',
+    note: 'Open source (MIT). Works with Claude Code, Codex, Cursor, OpenCode and any agent that reads skills.',
   },
   steps: {
     label: 'HOW AN IDEA GETS SHIPPED',
@@ -73,7 +73,7 @@ export const home = {
     kicker: 'OPEN SOURCE',
     title: 'Use it with your team. Make it yours.',
     text: [
-      'MarsAI is open source under the Apache 2.0 license. Install the skills straight into your project, adapt them to your coding standards, or fork the repository for your team.',
+      'MarsAI is open source under the MIT license. Install the skills straight into your project, adapt them to your coding standards, or fork the repository for your team.',
       'Linear, Hermes and SonarQube appear here only as V4’s real-world examples — any team can swap in its own issue tracker, CI and review bot.',
     ],
     actions: { guide: 'How to adapt it', issue: 'Open an issue', contribute: 'Contribute' },
@@ -94,7 +94,7 @@ export const home = {
 export const fork = {
   eyebrow: 'how to adapt MarsAI to your team',
   title: 'Change it',
-  lead: 'MarsAI is an open set of Markdown skills under the Apache 2.0 license. Install with `npx skills@latest add {{repo}}`, start with the [[using-marsai]] interview to connect the flow to your stack, and swap anything V4-specific for your team’s own tools.',
+  lead: 'MarsAI is an open set of Markdown skills under the MIT license. Install with `npx skills@latest add {{repo}}`, start with the [[using-marsai]] interview to connect the flow to your stack, and swap anything V4-specific for your team’s own tools.',
   ways: {
     title: 'Where each piece lives',
     items: [
@@ -132,6 +132,6 @@ export const fork = {
       'Want to improve a skill or add an agent for another stack? Send a pull request. The contribution guide explains how to write and test.',
       'Adapted the workflow for your team and something worked better? Share it: that is how the flow gets better.',
     ],
-    note: 'MarsAI is open source under the Apache 2.0 license. Use it directly, adapt it to your team, or fork it.',
+    note: 'MarsAI is open source under the MIT license. Use it directly, adapt it to your team, or fork it.',
   },
 };

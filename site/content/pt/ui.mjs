@@ -168,7 +168,7 @@ export const ui = {
   },
   fork: { guideLabel: 'Guia' },
   footer: {
-    license: 'Código aberto · Licença Apache 2.0.',
+    license: 'Código aberto · Licença MIT.',
     links: { repo: 'Repositório', issues: 'Abrir uma issue', contributing: 'Como contribuir', matt: 'Skills originais de Matt Pocock' },
   },
 };

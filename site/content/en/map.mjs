@@ -600,7 +600,7 @@ export const faq = [
       ['Does it work outside Claude Code?', 'Yes. The skills are standard Markdown and work with Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Windsurf and any other agent that reads skills.'],
       ['How do I call a skill?','From the `/` menu, by its name: `/to-spec`. Agents do not show up in the menu: the skills dispatch them.'],
       ['The skills are in English. What if I write in another language?', 'The agent follows you. The text it reads is in English, but it talks in the language you write in and writes the spec, the ticket and the PR in the language the repository already uses.'],
-      ['Can my team use it?', 'Yes. MarsAI is open source (Apache 2.0): install it in your project, swap in your tools (tracker, CI, review bot) and add your own Standards extensions. See [Change it](@fork).'],
+      ['Can my team use it?', 'Yes. MarsAI is open source (MIT): install it in your project, swap in your tools (tracker, CI, review bot) and add your own Standards extensions. See [Change it](@fork).'],
     ],
   },
   {
