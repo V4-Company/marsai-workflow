@@ -1,0 +1,18 @@
+{
+  "name": "marsai-workflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MarsAI: open-source AI development workflow. Demo first, hardening after.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/V4-Company/marsai-workflow.git"
+  },
+  "homepage": "https://marsai.v4company.com",
+  "scripts": {
+    "check": "python3 scripts/check_public.py",
+    "site:build": "node site/build.mjs",
+    "site:test": "node --test site/test/map-flow.test.mjs",
+    "test:hooks": "python3 hooks/pre-tool-use.test.py"
+  }
+}

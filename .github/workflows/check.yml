@@ -1,0 +1,33 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check public repo hygiene and metadata
+        run: python3 scripts/check_public.py
+
+      - name: Test guard hooks
+        run: python3 hooks/pre-tool-use.test.py
+
+      - name: Build and test site
+        run: |
+          npm ci --prefix site
+          node site/build.mjs
+          node --test site/test/map-flow.test.mjs

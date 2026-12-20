@@ -1,0 +1,31 @@
+# MarsAI
+
+> An open-source (Apache 2.0) development workflow for AI coding agents, built by V4 Company. Skills, subagents and gates that take a change from problem to production: demo first, hardening after. Works with Claude Code, Codex, Cursor, OpenCode, Gemini CLI and Windsurf.
+
+Install with: `npx skills@latest add {{repo}}`
+
+The site is a single-page application. The pages below are plain text and say the same things.
+
+## For an agent
+
+- [Install instructions]({{site}}/install.md): how to add the skills with `npx skills@latest add {{repo}}` (or copy `skills/`), run first-time setup and start daily work
+- [First-use interview]({{site}}/onboarding.md): adapt MarsAI to the person's role, project, architecture and team before the first task
+- [The flow]({{site}}/flow.md): the map of the flow, as the agent reads it (the `using-marsai` skill)
+- [Glossary]({{site}}/glossary.md): the terms of the flow, in English and in Brazilian Portuguese
+
+## The skills
+
+{{skills}}
+
+## Source
+
+- [Repository](https://github.com/{{repo}})
+- [Decision records](https://github.com/{{repo}}/tree/main/docs/adr): why the flow works the way it does
+- [Contributing](https://github.com/{{repo}}/blob/main/CONTRIBUTING.md)
+
+## For a person
+
+- [Home]({{site}}/) · [em português]({{site}}/pt)
+- [Manifesto]({{site}}/manifesto): the thesis and the ten principles
+- [The interactive map]({{site}}/map)
+- [Change it]({{site}}/change-it): where each piece of MarsAI lives, and how to adapt it to your team
